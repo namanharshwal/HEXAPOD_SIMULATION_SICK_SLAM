@@ -1,0 +1,50 @@
+<launch>
+  <!-- Autonomous Waypoint Navigation + Real Lab 505 Map + 3D OctoMap Point Cloud in Gazebo + RViz -->
+  <arg name="gazebo_gui" default="true"/>
+  <arg name="use_rviz" default="true"/>
+  <arg name="map_yaml" default="$(find hexapod_slam_sim)/maps/lab_505_marik_center.yaml"/>
+  <arg name="octomap_bt" default="$(find hexapod_slam_sim)/pointcloud/lab_505_marik_center.bt"/>
+  <arg name="world_name" default="$(find hexapod_slam_sim)/../../../worlds/lab_505_marik_center.world"/>
+  <arg name="nav_speed" default="0.55"/>
+  <arg name="loop" default="false"/>
+  <arg name="simulate_scan" default="false"/>
+
+  <!-- 1. Gazebo Classic with EXACT extruded walls of real Lab 505 Marik Center -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="$(arg gazebo_gui)"/>
+  </include>
+
+  <!-- 2. Load 18-DOF Hexapod REV 3.0 URDF + Gazebo SICK LiDAR + IMU -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find hexapod_spider_description)/urdf/hexapod_spider_description.xacro'"/>
+  <!-- Spawn at z = BASE_SPIKE_HEIGHT (0.0819) - base_footprint_to_base_link (0.1889) = -0.107 m so 11 spikes sit flush at Z=0! -->
+  <node name="spawn_hexapod" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-param robot_description -urdf -model hexapod_spider -x 3.0 -y -1.5 -z -0.107"/>
+
+  <!-- 3. Robot State Publisher (subscribes to mission /hexapod/joint_states) -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+    <remap from="/joint_states" to="/hexapod/joint_states"/>
+  </node>
+
+  <!-- 4. Saved Real-World Map (/map) + 3D OctoMap Point Cloud (/octomap_point_cloud_centers) -->
+  <node name="map_and_pointcloud_publisher" pkg="hexapod_slam_sim" type="map_and_pointcloud_publisher.py" output="screen">
+    <param name="map_yaml" value="$(arg map_yaml)"/>
+    <param name="octomap_bt" value="$(arg octomap_bt)"/>
+    <param name="max_points" value="45000"/>
+  </node>
+
+  <!-- 5. Autonomous A* Waypoint Navigation + Real-Robot-Data Gesture Mission -->
+  <node name="autonomous_waypoint_mission" pkg="hexapod_slam_sim" type="autonomous_waypoint_mission.py" output="screen">
+    <param name="map_yaml" value="$(arg map_yaml)"/>
+    <param name="use_gazebo" value="true"/>
+    <param name="nav_speed_m_s" value="$(arg nav_speed)"/>
+    <param name="loop" value="$(arg loop)"/>
+    <param name="simulate_scan" value="$(arg simulate_scan)"/>
+  </node>
+
+  <!-- 6. RViz showing Map + 3D OctoMap Cloud + Live Gazebo /scan + A* Path + RobotModel -->
+  <node if="$(arg use_rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find hexapod_slam_sim)/rviz/lab505_autonomous_nav.rviz"/>
+</launch>

@@ -29,9 +29,7 @@ isaac_sim/assets/*.usdc
 ros2_ws/src/hexapod_ros2_description/meshes/
 ros2_ws/src/hexapod_ros2_description/urdf/hexapod_spider_description.urdf
 
-# Recorded videos & temporary outputs
-videos/
-*.mp4
+# Recorded videos (allow curated educational MP4 demos & thumbnails in videos/)
 *.avi
 *.bag
 *.db3

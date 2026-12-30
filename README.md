@@ -37,8 +37,32 @@
 
 ---
 
+## Demo Videos & Real-Map Autonomous Navigation (Lab 505)
+
+### 1. Autonomous Navigation in Real Lab 505 Map + 3D OctoMap Point Cloud (Gazebo Classic + RViz)
+[![Autonomous Navigation in Real Lab 505 Map — Gazebo Classic & RViz](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4)
+
+> **Click image to play [`videos/04_autonomous_nav_lab505_gazebo_rviz.mp4`](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) (`1920×796`, H.264, `90 s`, `3.1 MB`)** — Side-by-side **Gazebo Classic** (exact 2D-merged extruded Lab 505 walls, `0.99` RTF) and **RViz** (`377×500` real `/map`, `45,000` height-colored 3D OctoMap voxels from `lab_505_marik_center.bt`, live `360°` SICK `/scan`, cyan A* loop, amber trail, and Hexapod REV 3.0 executing sit/stand & real-robot-data gestures across 4 verified waypoints (`27.10 m`, `≥ 1.18 m` wall clearance)).
+
+<p align="center">
+  <img src="assets/lab505_map_octomap_overlay.png" alt="Lab 505 2D Map + 3D OctoMap Point Cloud Alignment (0.00 m Offset)" width="58%" /><br/>
+  <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
+</p>
+
+### 2. MuJoCo Physics, Sit/Stand, Teleop & Seated Gestures Videos
+
+| Video | Preview | Duration / Size | What It Shows |
+| :--- | :---: | :---: | :--- |
+| [**`04_autonomous_nav_lab505_gazebo_rviz.mp4`**](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | [![Lab 505 Nav](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `90 s` / `3.1 MB` | Real Lab 505 map + 3D OctoMap cloud + Gazebo + RViz autonomous A* loop & waypoint gestures |
+| [**`01_sit_stand_teleop_full.mp4`**](videos/01_sit_stand_teleop_full.mp4) | [![Sit Stand Teleop](videos/preview_v1_stand.png)](videos/01_sit_stand_teleop_full.mp4) | `4.9 MB` | Smooth 11-spike flush sit ↔ perpendicular-tibia stand (`Z=186.9 mm`), omni teleop & HUD telemetry |
+| [**`02_seated_gestures_showcase.mp4`**](videos/02_seated_gestures_showcase.mp4) | [![Seated Gestures](videos/preview_v2_double_wave.png)](videos/02_seated_gestures_showcase.mp4) | `5.1 MB` | All 12 zero-load seated gestures perched on the 11 landing spikes (`0.00°` tilt) |
+| [**`03_combined_complete_demo.mp4`**](videos/03_combined_complete_demo.mp4) | [![Combined Demo](assets/gallery_stand_perpendicular.png)](videos/03_combined_complete_demo.mp4) | `9.9 MB` | Complete combined MuJoCo training, locomotion, sit/stand & gesture showcase reel |
+
+---
+
 ## Table of Contents
 
+- [Demo Videos & Real-Map Autonomous Navigation (Lab 505)](#demo-videos--real-map-autonomous-navigation-lab-505)
 - [Course Overview & Learning Outcomes](#course-overview--learning-outcomes)
 - [Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)](#module-0--universal-ubuntu--rosros-2-compatibility-matrix-20182026)
 - [Module 1 — Repository Architecture](#module-1--repository-architecture)
@@ -98,7 +122,8 @@ Full compatibility notes live in [`docs/SIMULATION_COMPATIBILITY_MATRIX.md`](doc
 
 ```text
 HEXAPOD_SIMULATION_SICK_SLAM/
-├── assets/                          # Hero URDF logo banner & rendered reference gallery
+├── assets/                          # Hero URDF logo banner, gallery renders & map alignment graphic
+├── videos/                          # Recorded MP4 demos (Lab 505 autonomous nav + 3 MuJoCo reels)
 ├── course/                          # 4 hands-on lab worksheets (URDF, SLAM, MuJoCo RL, Isaac)
 ├── docs/                            # Compatibility matrix (zero research papers or patents)
 ├── docker/                          # Dockerfiles for Ubuntu 18.04, 20.04, 22.04, 24.04, 26.04 & MuJoCo
@@ -109,14 +134,20 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 │   ├── Dockerfile.ubuntu24_jazzy
 │   ├── Dockerfile.ubuntu26_ros2
 │   └── Dockerfile.mujoco_rl
-├── worlds/                          # Shared 10 m x 10 m indoor SLAM arenas
-│   ├── hexapod_slam_lab.world       # Gazebo Classic 9/11 world
-│   └── hexapod_slam_lab.sdf         # Modern Gazebo Fortress/Harmonic/Jetty SDF
+├── worlds/                          # Synthetic SLAM arena + real extruded Lab 505 & Room 404 maps
+│   ├── hexapod_slam_lab.{world,sdf}          # 10 m x 10 m synthetic indoor SLAM arena
+│   ├── lab_505_marik_center.{world,sdf}      # 1,238 2D-merged real wall blocks (445 KB)
+│   └── room_404_hostel_shivaji.{world,sdf}   # 130 2D-merged real wall blocks (47 KB)
 ├── ros1_ws/src/                     # Complete ROS 1 Catkin workspace (Melodic & Noetic)
 │   ├── hexapod_spider_description/  # Single source-of-truth URDF, Xacro, 69 STLs, RViz, PID yaml
 │   ├── hexapod_gait_sim/            # Pure-sim Pentapod Wave, IMU stabilizer, governor, odometry
 │   ├── hexapod_sim_launch/          # Full Gazebo Classic + RViz + simulated encoder launcher
-│   └── hexapod_slam_sim/            # Simulation-only SLAM Toolbox & costmap params + RViz
+│   └── hexapod_slam_sim/            # Real saved maps (.pgm/.yaml), 3D OctoMap (.bt), A* nav & RViz
+│       ├── maps/                    # lab_505_marik_center & room_404_hostel_shivaji maps
+│       ├── pointcloud/              # Matching 3D OctoMap binary trees (.bt)
+│       ├── launch/lab505_autonomous_nav.launch
+│       ├── rviz/lab505_autonomous_nav.rviz
+│       └── scripts/                 # Pure-Python .bt/.pgm decoder, world gen, map pub & A* mission
 ├── ros2_ws/src/                     # Complete ROS 2 Colcon workspace (Humble/Jazzy/Kilted/Rolling)
 │   ├── hexapod_ros2_description/    # gz_ros2_control Xacro, ros_gz_bridge, RViz2, SLAM Toolbox
 │   └── hexapod_ros2_sim_control/    # rclpy bob-free IMU-stabilized Wave/Tripod + sim odometry
@@ -364,6 +395,47 @@ ros2 run nav2_map_server map_saver_cli -f my_slam_map
 ```
 
 > **Note on `sick_scan_xd`:** Rather than vendoring 67 MB of upstream C++ driver code, this simulation course emits native multiScan-class `/scan` (`720` beams, `360°`, `0.05–30 m`, `20 Hz`, `σ = 0.01 m` Gaussian noise) directly in Gazebo Classic, Modern Gazebo, and Isaac Sim (`isaac_sim/configs/rtx_sick_multiscan.json`).
+
+### Real Saved Maps, 3D OctoMap Point Clouds & Autonomous A* Waypoint Navigation
+
+The repository includes **two real-world indoor maps and matching 3D OctoMap point clouds** converted into fast, 2D-merged Gazebo Classic (`.world`) and Modern Gazebo (`.sdf`) worlds:
+
+| Environment | 2D Map (`.pgm`/`.yaml`) | 3D OctoMap (`.bt`) | Occupied Voxels | Gazebo Walls (2D-Merged) |
+| :--- | :--- | :--- | ---: | ---: |
+| **Lab 505 Marik Center** | `377 × 500` @ `0.05 m` | `310 KB` (`lab_505_marik_center.bt`) | `122,849` (`Z = 0.22–1.98 m`) | `1,238` boxes (`445 KB`) |
+| **Room 404 Hostel Shivaji** | `124 × 65` @ `0.05 m` | `37 KB` (`room_404_hostel_shivaji.bt`) | `24,891` | `130` boxes (`47 KB`) |
+
+#### Zero-Dependency Architecture
+No `map_server`, `octomap_server`, `amcl`, `move_base`, `PIL`, or `scipy` packages are required — everything runs on pure Python + NumPy:
+- [`octomap_bt_decoder.py`](ros1_ws/src/hexapod_slam_sim/scripts/octomap_bt_decoder.py) — exact byte-level OctoMap `.bt` decoder + pure-NumPy binary/ASCII `.pgm` loader
+- [`generate_world_from_map.py`](ros1_ws/src/hexapod_slam_sim/scripts/generate_world_from_map.py) — converts any `.pgm`/`.yaml` into greedy 2D-merged `.world` and `.sdf` 3D arenas
+- [`map_and_pointcloud_publisher.py`](ros1_ws/src/hexapod_slam_sim/scripts/map_and_pointcloud_publisher.py) — publishes latched `/map`, RGB height-colored `/octomap_point_cloud_centers`, and static `map -> odom` TF
+- [`autonomous_waypoint_mission.py`](ros1_ws/src/hexapod_slam_sim/scripts/autonomous_waypoint_mission.py) — 8-connected A* planner (`0.42 m` wall inflation), bob-free Pentapod Wave IK, exact `base_footprint -> base_link` (`0.188862 m`) height sync, 11-spike flush sit/stand, and waypoint gestures across Gazebo Classic + RViz
+
+#### Launch the Autonomous Lab 505 Mission
+```bash
+# In a ROS 1 Noetic / Melodic shell (with hexapod_slam_sim in ROS_PACKAGE_PATH):
+roslaunch hexapod_slam_sim lab505_autonomous_nav.launch nav_speed:=0.85
+
+# Loop continuously:
+roslaunch hexapod_slam_sim lab505_autonomous_nav.launch nav_speed:=0.85 loop:=true
+
+# Optional: rebuild Gazebo worlds from any saved occupancy map:
+python3 ros1_ws/src/hexapod_slam_sim/scripts/generate_world_from_map.py \
+  --map-yaml ros1_ws/src/hexapod_slam_sim/maps/lab_505_marik_center.yaml \
+  --out-world worlds/lab_505_marik_center.world \
+  --out-sdf worlds/lab_505_marik_center.sdf
+```
+
+| Waypoint | Map `(X, Y)` | Wall Clearance | Autonomous Task (Real-Robot Data) |
+| :--- | :---: | :---: | :--- |
+| **`WP0_HOME`** | `(3.0, -1.5)` | `2.04 m` | Start seated flush on 11 spikes (`-60.6° / +135°`) → rise vertically (`0°` tibia) to `186.9 mm` |
+| **`WP1_EAST`** | `(6.2, 3.5)` | `1.18 m` | Reception greeting — single-leg CG-safe **Right Paw Wave** |
+| **`WP2_NORTH`** | `(4.5, 10.5)` | `1.19 m` | Sit flush → **Double Wave** + **Happy Clap** → stand vertically |
+| **`WP3_WEST`** | `(1.6, 3.5)` | `1.56 m` | **Right Salute** + smooth **360° SICK LiDAR Scan** |
+| **`WP0_HOME`** | `(3.0, -1.5)` | `2.04 m` | Autonomous return around central pillar → sit flush on 11 spikes (`MISSION COMPLETE`) |
+
+> **Compatibility Tip (Conda Gazebo 11 on Ubuntu 22.04+):** On native Ubuntu 18.04/20.04 Gazebo, `libgazebo_ros_laser.so` publishes `/scan` directly. If Conda's `libgazebo_ros_laser.so` hits a `pthread_mutex_lock` abort, pass `simulate_scan:=true` to `lab505_autonomous_nav.launch` to activate its built-in vectorized 360-beam ray-cast `/scan` publisher directly against the real occupancy grid.
 
 ---
 

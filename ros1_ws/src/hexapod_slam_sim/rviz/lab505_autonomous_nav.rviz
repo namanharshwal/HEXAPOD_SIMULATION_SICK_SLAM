@@ -1,0 +1,80 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1.0
+      Plane Cell Count: 30
+      Color: 95; 105; 120
+    - Class: rviz/Map
+      Name: RealLab505Map
+      Enabled: true
+      Topic: /map
+      Alpha: 0.72
+      Color Scheme: map
+    - Class: rviz/PointCloud2
+      Name: RealOctoMap3DCloud
+      Enabled: true
+      Topic: /octomap_point_cloud_centers
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: RGB8
+      Alpha: 0.90
+      Decay Time: 0
+    - Class: rviz/LaserScan
+      Name: LiveGazeboSICKScan
+      Enabled: true
+      Topic: /scan
+      Style: Points
+      Size (Pixels): 6
+      Color Transformer: FlatColor
+      Color: 0; 255; 100
+      Decay Time: 0.2
+    - Class: rviz/Path
+      Name: AStarPlannedPath
+      Enabled: true
+      Topic: /planned_path
+      Color: 0; 220; 255
+      Line Style: Billboards
+      Line Width: 0.10
+      Alpha: 0.95
+    - Class: rviz/Path
+      Name: ExecutedTrail
+      Enabled: true
+      Topic: /robot_trail
+      Color: 255; 195; 0
+      Line Style: Billboards
+      Line Width: 0.12
+      Alpha: 1.0
+    - Class: rviz/MarkerArray
+      Name: WaypointMarkers
+      Enabled: true
+      Marker Topic: /mission_markers
+    - Class: rviz/Marker
+      Name: LiveMissionStatus
+      Enabled: true
+      Marker Topic: /robot_status_marker
+    - Class: rviz/RobotModel
+      Name: HexapodREV3
+      Enabled: true
+      Robot Description: robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz/TF
+      Name: TF
+      Enabled: false
+  Global Options:
+    Background Color: 20; 25; 34
+    Fixed Frame: map
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 16.5
+      Focal Point: {X: 3.9, Y: 4.3, Z: 0.3}
+      Pitch: 0.90
+      Yaw: -1.18
