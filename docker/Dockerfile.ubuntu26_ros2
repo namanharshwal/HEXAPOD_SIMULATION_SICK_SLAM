@@ -1,7 +1,10 @@
-# Ubuntu 26.04 Resolute + ROS 2 (Kilted / Lyrical / Rolling) + Modern Gazebo (ros_gz) + RViz2
-# Override ROS_DISTRO build-arg if targeting kilted, lyrical, or rolling:
-#   docker build --build-arg ROS_DISTRO=kilted -f docker/Dockerfile.ubuntu26_ros2 .
-ARG ROS_DISTRO=rolling
+# Ubuntu 26.04 Resolute + ROS 2 (Lyrical Luth LTS default | Kilted | Rolling | 2027 Makoa)
+# Override ROS_DISTRO build-arg as needed:
+#   docker build --build-arg ROS_DISTRO=lyrical -f docker/Dockerfile.ubuntu26_ros2 .
+#   docker build --build-arg ROS_DISTRO=kilted  -f docker/Dockerfile.ubuntu26_ros2 .
+#   docker build --build-arg ROS_DISTRO=rolling -f docker/Dockerfile.ubuntu26_ros2 .
+#   docker build --build-arg ROS_DISTRO=makoa   -f docker/Dockerfile.ubuntu26_ros2 .  # after May 2027 release
+ARG ROS_DISTRO=lyrical
 FROM osrf/ros:${ROS_DISTRO}-desktop-full
 ARG ROS_DISTRO
 ENV DEBIAN_FRONTEND=noninteractive

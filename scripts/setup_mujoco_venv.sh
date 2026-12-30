@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Isolated MuJoCo Physics & RL virtual environment installer (works on Ubuntu 18.04–26.04 & macOS/Linux)
+# Isolated MuJoCo Physics & RL virtual environment installer (works on Ubuntu 18.04-27.x & Linux/macOS)
 set -e
+# Prevent active ROS / Conda Python packages from leaking into the venv build
+unset PYTHONPATH ROS_DISTRO ROS_ROOT ROS_PACKAGE_PATH AMENT_PREFIX_PATH COLCON_PREFIX_PATH
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MJ_DIR="$REPO_ROOT/mujoco_rl"
 VENV_DIR="$MJ_DIR/.venv"

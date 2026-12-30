@@ -1,7 +1,9 @@
-# One-command containers for EVERY Ubuntu (18.04–26.04) & ROS/ROS 2 generation + MuJoCo RL!
+# One-command containers for EVERY Ubuntu (18.04-27.x) & ROS/ROS 2 generation + MuJoCo RL!
+# Zero host conflicts: works identically on Linux, Windows WSL2, and fresh Ubuntu systems.
 # Usage:
 #   xhost +local:docker
-#   docker compose -f docker/docker-compose.yml run --rm jazzy   # or melodic | noetic | humble | ros2_2026 | mujoco
+#   docker compose -f docker/docker-compose.yml run --rm jazzy       # melodic | noetic | humble | jazzy | ros2_2026 | ros2_2027 | mujoco
+#   ROS2_2026_DISTRO=kilted docker compose -f docker/docker-compose.yml build ros2_2026
 services:
   melodic:
     build: { context: .., dockerfile: docker/Dockerfile.ubuntu18_melodic }
@@ -22,7 +24,7 @@ services:
   humble:
     build: { context: .., dockerfile: docker/Dockerfile.ubuntu22_humble }
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1]
+    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
     volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
     stdin_open: true
     tty: true
@@ -30,7 +32,7 @@ services:
   jazzy:
     build: { context: .., dockerfile: docker/Dockerfile.ubuntu24_jazzy }
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1]
+    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
     volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
     stdin_open: true
     tty: true
@@ -39,9 +41,22 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.ubuntu26_ros2
-      args: { ROS_DISTRO: "${ROS2_2026_DISTRO:-rolling}" }
+      args: { ROS_DISTRO: "${ROS2_2026_DISTRO:-lyrical}" }
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1]
+    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
+    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    stdin_open: true
+    tty: true
+
+  # Forward-compatibility preview for 2027 (tracks ROS 2 Rolling -> Makoa Mata-mata, planned May 2027).
+  # Override once Makoa is released: ROS2_2027_DISTRO=makoa docker compose -f docker/docker-compose.yml build ros2_2027
+  ros2_2027:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ubuntu26_ros2
+      args: { ROS_DISTRO: "${ROS2_2027_DISTRO:-rolling}" }
+    network_mode: host
+    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
     volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
     stdin_open: true
     tty: true

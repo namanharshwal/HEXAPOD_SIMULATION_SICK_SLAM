@@ -10,9 +10,9 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Purpose-Educational%20Simulation%20Only-00b894?style=for-the-badge" alt="Educational Simulation Only"/>
-  <img src="https://img.shields.io/badge/Ubuntu-18.04%20|%2020.04%20|%2022.04%20|%2024.04%20|%2026.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu 18.04 to 26.04"/>
-  <img src="https://img.shields.io/badge/ROS-Melodic%20|%20Noetic%20|%20Humble%20|%20Jazzy%20|%20Kilted%20|%20Rolling-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 1 & ROS 2"/>
-  <img src="https://img.shields.io/badge/Simulators-RViz%20|%20Gazebo%20|%20MuJoCo%20|%20Isaac%20Sim-0984e3?style=for-the-badge" alt="Simulators"/>
+  <img src="https://img.shields.io/badge/Ubuntu-18.04%20|%2020.04%20|%2022.04%20|%2024.04%20|%2026.04%20|%202027-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu 18.04 to 2027"/>
+  <img src="https://img.shields.io/badge/ROS-Melodic%20|%20Noetic%20|%20Humble%20|%20Jazzy%20|%20Kilted%20|%20Lyrical%20|%20Rolling-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 1 & ROS 2"/>
+  <img src="https://img.shields.io/badge/Simulators-RViz%20|%20Gazebo%20|%20MuJoCo%20|%20Isaac%20Sim%20|%20MATLAB-0984e3?style=for-the-badge" alt="Simulators"/>
   <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"/>
 </p>
 
@@ -143,13 +143,15 @@ Using unified launchers ([`run_army_extreme_autonomy.py`](isaac_sim/hexapod_isaa
 
 - [Demo Videos & Autonomous Navigation Showcases](#demo-videos--autonomous-navigation-showcases)
 - [Course Overview & Learning Outcomes](#course-overview--learning-outcomes)
-- [Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)](#module-0--universal-ubuntu--rosros-2-compatibility-matrix-20182026)
+- [Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (18.04–2027)](#module-0--universal-ubuntu--rosros-2-compatibility-matrix-18042027)
 - [Module 1 — Repository Architecture](#module-1--repository-architecture)
-- [Module 2 — Quick-Start Setup (Auto-Detect, Docker, Conda, venv)](#module-2--quick-start-setup-auto-detect-docker-conda-venv)
-  - [Option A: One-Command Auto-Setup (Native Ubuntu 18.04–26.04)](#option-a-one-command-auto-setup-native-ubuntu-18042604)
+- [Module 2 — Quick-Start Setup (Fresh Ubuntu, Docker, Conda, venv, MATLAB)](#module-2--quick-start-setup-fresh-ubuntu-docker-conda-venv-matlab)
+  - [Fresh Ubuntu to Running Sim Guide](#fresh-ubuntu-to-running-sim-guide)
+  - [Option A: One-Command Auto-Setup (Native Ubuntu 18.04–27.x)](#option-a-one-command-auto-setup-native-ubuntu-180427x)
   - [Option B: Docker Containers (Any Ubuntu / Any ROS / Any OS)](#option-b-docker-containers-any-ubuntu--any-ros--any-os)
   - [Option C: Isolated Conda RoboStack ROS 1 Noetic (on Ubuntu 22.04–26.04)](#option-c-isolated-conda-robostack-ros-1-noetic-on-ubuntu-22042604)
   - [Option D: Standalone MuJoCo Physics & RL venv](#option-d-standalone-mujoco-physics--rl-venv)
+  - [Option E: MATLAB & Simulink Suite (`matlab/`)](#option-e-matlab--simulink-suite-matlab)
 - [Module 3 — Robot Anatomy, Frames, Masses & Actuator Specs](#module-3--robot-anatomy-frames-masses--actuator-specs)
 - [Module 4 — Kinematics, Perpendicular-Tibia Z-Axis IK & 11-Spike Contact Geometry](#module-4--kinematics-perpendicular-tibia-z-axis-ik--11-spike-contact-geometry)
 - [Module 5 — RViz & RViz2 Visualization](#module-5--rviz--rviz2-visualization)
@@ -177,23 +179,27 @@ By completing this course, you will learn how to:
 4. **Build maps** via **SLAM Toolbox** using simulated **SICK multiScan-class** 2D/3D LiDAR scans inside a custom indoor obstacle arena (`worlds/hexapod_slam_lab.*`).
 5. **Design smooth, wobble-free gaits**: eliminate rotation heave bobbing, compare **5/6 Pentapod Wave** vs **3/6 Tripod** gaits, suppress jerk with C¹ raised-cosine swing curves + second-order accel clamps, and stabilize the top LiDAR deck with **closed-loop IMU active leveling** (`≤ 0.2°–0.7°` roll!).
 6. **Train & evaluate RL policies** with **PPO** (`Stable-Baselines3` + `Gymnasium`) incorporating `20 Hz` quantized encoder feedback, domain randomization, and an **electro-thermal Joule heating penalty** (`P = Σ (τ / Kt)² · Ra`).
-7. **Run across any Ubuntu (18.04–26.04) & any ROS/ROS 2 distribution** cleanly with zero host environment conflicts.
+7. **Run across Ubuntu 18.04–26.04 LTS & 2027 (Rolling/Makoa preview) + MATLAB** cleanly with zero host environment conflicts via Docker, Conda RoboStack, `uv` venvs, and [`scripts/env_isolate.sh`](scripts/env_isolate.sh).
 
 ---
 
-## Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)
+## Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (18.04–2027)
 
-| Ubuntu LTS | Codename | Native ROS / ROS 2 | Gazebo | RViz | MuJoCo RL | Isaac Sim | Docker Service |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **18.04 LTS** | Bionic Beaver | ROS 1 **Melodic** (Py 2.7) | Classic **9** | RViz 1 | `uv` / Docker Py 3.11 | Use Docker on 22.04+ | `melodic` |
-| **20.04 LTS** | Focal Fossa | ROS 1 **Noetic** (Py 3.8) | Classic **11** | RViz 1 | Native venv (`uv`) | Isaac Sim 4.0–4.2 | `noetic` |
-| **22.04 LTS** | Jammy Jellyfish | ROS 2 **Humble** (Py 3.10) | **Fortress** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 4.2 / 4.5 / 5.x | `humble` |
-| **24.04 LTS** | Noble Numbat | ROS 2 **Jazzy** (Py 3.12) | **Harmonic** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 4.5 / 5.x / 2026 | `jazzy` |
-| **26.04 LTS** | Resolute Raccoon | ROS 2 **Kilted / Lyrical / Rolling** | **Jetty** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 5.x / 2026 | `ros2_2026` |
+> **Fresh PC Guide:** Starting from a blank machine? Follow [`docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md`](docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md) step-by-step (Ubuntu ISO/USB → BIOS/NVIDIA drivers → ROS 1/2 → Docker → Conda → `uv`/venv → Isaac Sim → MATLAB → troubleshooting).
 
-> **Tip:** Want to keep ROS 2 Humble/Jazzy on your host *and* also run ROS 1 Noetic Gazebo Classic? Use **Option B (Docker)** or **Option C (Conda RoboStack)**. Never mix `/opt/ros/<ros1>` and `/opt/ros/<ros2>` in the same shell session!
+| Ubuntu Version | Codename | Native ROS / ROS 2 | Support Status | Gazebo | RViz | MuJoCo RL | Isaac Sim | Docker Service |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **18.04 LTS** | Bionic Beaver | ROS 1 **Melodic** (Py 2.7) | EoL (prefer Docker) | Classic **9** | RViz 1 | `uv` / Docker Py 3.11 | Use newer OS | `melodic` |
+| **20.04 LTS** | Focal Fossa | ROS 1 **Noetic** (Py 3.8) | EoL (Docker / Conda) | Classic **11** | RViz 1 | Native venv (`uv`) | 4.0–4.2 (legacy) | `noetic` |
+| **22.04 LTS** | Jammy Jellyfish | ROS 2 **Humble** (Py 3.10) | LTS to May 2027 | **Fortress** (`ros_gz`) | RViz2 | Native venv (`uv`) | 4.2 / 4.5 / 5.x | `humble` |
+| **24.04 LTS** | Noble Numbat | ROS 2 **Jazzy** (Py 3.12) | LTS to May 2029 | **Harmonic** (`ros_gz`) | RViz2 | Native venv (`uv`) | 4.5 / 5.x / 2026 | `jazzy` |
+| **24.04 LTS** | Noble Numbat | ROS 2 **Kilted Kaiju** (Py 3.12) | Non-LTS (EoL late 2026) | **Ionic** (`ros_gz`) | RViz2 | Native venv (`uv`) | 4.5 / 5.x / 2026 | `ros2_2026` (`kilted`) |
+| **26.04 LTS** | Resolute Raccoon | ROS 2 **Lyrical Luth** | **LTS to May 2031** | Modern (`ros_gz`) | RViz2 | Native venv (`uv`) | 5.x / 2026 | `ros2_2026` (default) |
+| **26.04 / 2027** | Resolute / 27.x | ROS 2 **Makoa Mata-mata** *(May 2027)* / **Rolling** | Preview (not yet frozen) | Modern (`ros_gz`) | RViz2 | Native venv (`uv`) | 5.x / 2026+ | `ros2_2027` (`rolling`) |
 
-Full compatibility notes live in [`docs/SIMULATION_COMPATIBILITY_MATRIX.md`](docs/SIMULATION_COMPATIBILITY_MATRIX.md).
+> **Zero-Conflict Rule:** Never mix ROS 1, ROS 2, Conda, Isaac Sim, and MATLAB in the same shell. Run **`source scripts/env_isolate.sh [ros1|ros2|mujoco|isaac|matlab|clean]`** (or use **Docker**) so other projects on your computer are never disturbed!
+
+Full compatibility & conflict-isolation notes live in [`docs/SIMULATION_COMPATIBILITY_MATRIX.md`](docs/SIMULATION_COMPATIBILITY_MATRIX.md) and [`docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md`](docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md).
 
 ---
 
@@ -204,7 +210,16 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 ├── assets/                          # Hero URDF logo banner, gallery renders & map alignment graphic
 ├── videos/                          # Recorded MP4 demos (Lab 505 autonomous nav + 3 MuJoCo reels)
 ├── course/                          # 4 hands-on lab worksheets (URDF, SLAM, MuJoCo RL, Isaac)
-├── docs/                            # Compatibility matrix (zero research papers or patents)
+├── docs/                            # Fresh-Ubuntu zero-to-hero guide & 18.04–2027 compatibility matrix
+│   ├── FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md
+│   └── SIMULATION_COMPATIBILITY_MATRIX.md
+├── matlab/                          # MATLAB R2021a–R2026b+ & Simscape suite (params, IK, URDF, maps, ROS)
+│   ├── README.md
+│   ├── hexapod_params.m
+│   ├── hexapod_kinematics_demo.m
+│   ├── load_hexapod_urdf.m
+│   ├── load_maps_and_astar_demo.m
+│   └── ros_bridge_example.m
 ├── docker/                          # Dockerfiles for Ubuntu 18.04, 20.04, 22.04, 24.04, 26.04 & MuJoCo
 │   ├── docker-compose.yml
 │   ├── Dockerfile.ubuntu18_melodic
@@ -251,8 +266,9 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 │   ├── isaac_hexapod_cfg.py         # Isaac Lab ArticulationCfg for 4,096-env GPU RL
 │   ├── configs/                     # RTX multiScan LiDAR profile & ROS 2 OmniGraph topic map
 │   └── launch_isaac.sh              # Auto-detects Isaac Sim install path
-└── scripts/                         # Universal auto-setup & launcher scripts
-    ├── setup_auto.sh                # Auto-detects Ubuntu 18.04–26.04 & configures matching stack
+└── scripts/                         # Universal auto-setup, env isolator & launcher scripts
+    ├── setup_auto.sh                # Auto-detects Ubuntu 18.04–27.x (--install-deps | --check-only)
+    ├── env_isolate.sh               # Clean switcher: ros1 | ros2 | mujoco | isaac | matlab | clean
     ├── setup_conda_noetic.sh        # Isolated Conda RoboStack ROS 1 Noetic installer
     ├── setup_mujoco_venv.sh         # Isolated uv/venv MuJoCo RL installer
     ├── setup_ros2_meshes.sh         # Symlinks URDF meshes into ros2_ws (zero Git duplication!)
@@ -267,28 +283,34 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 
 ---
 
-## Module 2 — Quick-Start Setup (Auto-Detect, Docker, Conda, venv)
+## Module 2 — Quick-Start Setup (Fresh Ubuntu, Docker, Conda, venv, MATLAB)
+
+### Fresh Ubuntu to Running Sim Guide
+Starting from a brand-new machine or freshly installed OS? Follow the complete step-by-step walkthrough (ISO/USB → BIOS/NVIDIA drivers → apt deps → Docker / Conda / `uv` / Isaac Sim / MATLAB → conflict fixes):
+- **[`docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md`](docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md)**
 
 ### Clone First
 ```bash
 git clone https://github.com/namanharshwal/HEXAPOD_SIMULATION_SICK_SLAM.git
 cd HEXAPOD_SIMULATION_SICK_SLAM
+bash scripts/setup_auto.sh --check-only   # audit OS, ROS distros, Docker, Conda, GPU, MATLAB
 ```
 
-### Option A: One-Command Auto-Setup (Native Ubuntu 18.04–26.04)
-Automatically detects your Ubuntu version (`18.04`, `20.04`, `22.04`, `24.04`, or `26.04`), configures the matching ROS 1 / ROS 2 workspace, links shared meshes, builds `catkin_make` or `colcon build`, creates the isolated MuJoCo venv, and generates both MJCF physics files:
+### Option A: One-Command Auto-Setup (Native Ubuntu 18.04–27.x)
+Automatically detects your Ubuntu version (`18.04`–`26.04`/`27.x`), warns about conflicting Conda/ROS/venv sessions, optionally installs apt deps (`--install-deps`), links shared meshes, builds `catkin_make` or `colcon build`, creates the isolated MuJoCo venv, and generates both MJCF physics files:
 
 ```bash
-bash scripts/setup_auto.sh
+bash scripts/setup_auto.sh --install-deps
 ```
 
-Then launch any simulator with a single command:
+Switch environments conflict-free (sets `ROS_DOMAIN_ID=42` for ROS 2 so other projects never cross-talk!) and launch:
 ```bash
-bash scripts/launch_rviz.sh       # RViz (ROS 1) or RViz2 (ROS 2)
-bash scripts/launch_gazebo.sh     # Gazebo Classic or Modern Gazebo (ros_gz)
-bash scripts/launch_slam.sh       # 10m×10m Indoor Arena + SICK LiDAR + SLAM Toolbox + RViz
-bash scripts/launch_mujoco.sh     # MuJoCo 3D IMU-Stabilized Showcase
-bash scripts/launch_isaac.sh      # NVIDIA Isaac Sim (4.x / 5.x / 2026)
+source scripts/env_isolate.sh ros2     # or: ros1 | mujoco | isaac | matlab | clean
+bash scripts/launch_rviz.sh            # RViz (ROS 1) or RViz2 (ROS 2)
+bash scripts/launch_gazebo.sh          # Gazebo Classic or Modern Gazebo (ros_gz)
+bash scripts/launch_slam.sh            # 10m×10m Indoor Arena + SICK LiDAR + SLAM Toolbox + RViz
+bash scripts/launch_mujoco.sh          # MuJoCo 3D IMU-Stabilized Showcase
+bash scripts/launch_isaac.sh           # NVIDIA Isaac Sim (4.x / 5.x / 2026)
 ```
 
 ### Option B: Docker Containers (Any Ubuntu / Any ROS / Any OS)
@@ -302,27 +324,29 @@ docker compose -f docker/docker-compose.yml run --rm melodic     # Ubuntu 18.04 
 docker compose -f docker/docker-compose.yml run --rm noetic      # Ubuntu 20.04 + ROS 1 Noetic  + Gazebo 11
 docker compose -f docker/docker-compose.yml run --rm humble      # Ubuntu 22.04 + ROS 2 Humble  + Gazebo Fortress
 docker compose -f docker/docker-compose.yml run --rm jazzy       # Ubuntu 24.04 + ROS 2 Jazzy   + Gazebo Harmonic
-docker compose -f docker/docker-compose.yml run --rm ros2_2026   # Ubuntu 26.04 + ROS 2 Rolling + Gazebo Jetty
+docker compose -f docker/docker-compose.yml run --rm ros2_2026   # Ubuntu 26.04 + ROS 2 Lyrical Luth LTS
+docker compose -f docker/docker-compose.yml run --rm ros2_2027   # ROS 2 Rolling (tracks Makoa May 2027!)
 docker compose -f docker/docker-compose.yml run --rm mujoco      # Cross-platform MuJoCo RL (Python 3.11)
 ```
 
-For ROS 2 Kilted or Lyrical specifically on Ubuntu 26.04:
+Override distros explicitly anytime:
 ```bash
-ROS2_2026_DISTRO=kilted docker compose -f docker/docker-compose.yml run --rm ros2_2026
+ROS2_2026_DISTRO=kilted docker compose -f docker/docker-compose.yml build ros2_2026
+ROS2_2027_DISTRO=makoa  docker compose -f docker/docker-compose.yml build ros2_2027  # after May 2027 release
 ```
 
 Inside the container, launch immediately:
 - **ROS 1 (`melodic` / `noetic`):** `roslaunch hexapod_slam_sim sick_slam_sim.launch`
-- **ROS 2 (`humble` / `jazzy` / `ros2_2026`):** `ros2 launch hexapod_ros2_description sick_slam_sim.launch.py`
+- **ROS 2 (`humble` / `jazzy` / `ros2_2026` / `ros2_2027`):** `ros2 launch hexapod_ros2_description sick_slam_sim.launch.py`
 
 ### Option C: Isolated Conda RoboStack ROS 1 Noetic (on Ubuntu 22.04–26.04)
 Prefer running ROS 1 Gazebo Classic 11 natively alongside host ROS 2 without Docker?
 ```bash
 bash scripts/setup_conda_noetic.sh
-conda activate hexapod_ros1
+source scripts/env_isolate.sh ros1 conda
 cd ros1_ws && catkin_make
 ```
-Our launcher scripts (`launch_rviz.sh`, `launch_gazebo.sh`, `launch_slam.sh`) automatically unset conflicting ROS 2 variables (`ROS_DISTRO`, `AMENT_PREFIX_PATH`, `COLCON_PREFIX_PATH`, `PYTHONPATH`, `LD_LIBRARY_PATH`) and isolate `ROS_HOME` to `.ros/`.
+Our launcher scripts (`launch_rviz.sh`, `launch_gazebo.sh`, `launch_slam.sh`) and `env_isolate.sh` automatically unset conflicting ROS 2 variables (`ROS_DISTRO`, `AMENT_PREFIX_PATH`, `COLCON_PREFIX_PATH`, `PYTHONPATH`, `LD_LIBRARY_PATH`) and isolate `ROS_HOME` to `.ros/`.
 
 ### Option D: Standalone MuJoCo Physics & RL venv
 No ROS needed at all! Works on Linux/macOS with Python 3.11 (`uv` recommended, falls back to standard `venv`):
@@ -334,6 +358,14 @@ bash scripts/launch_mujoco.sh sit_stand    # Pure Z-axis sit <-> stand cycle ver
 bash scripts/launch_mujoco.sh rl           # Live 1.5M-step PPO policy viewer
 bash scripts/launch_mujoco.sh eval         # 9-mode quantitative benchmark
 ```
+
+### Option E: MATLAB & Simulink Suite (`matlab/`)
+Ready-to-run MATLAB **R2021a–R2026b+** scripts with zero `libstdc++`/Conda clashes:
+```bash
+source scripts/env_isolate.sh matlab
+matlab -desktop -sd "$PWD/matlab"
+```
+Includes [`hexapod_params.m`](matlab/hexapod_params.m), [`hexapod_kinematics_demo.m`](matlab/hexapod_kinematics_demo.m) (base MATLAB only), [`load_maps_and_astar_demo.m`](matlab/load_maps_and_astar_demo.m) (loads all saved `.pgm`/`.yaml` + `.ply` maps + optional A\*), [`load_hexapod_urdf.m`](matlab/load_hexapod_urdf.m) (Robotics System Toolbox / Simscape), and [`ros_bridge_example.m`](matlab/ros_bridge_example.m) (ROS 1 & ROS 2 Toolbox). See [`matlab/README.md`](matlab/README.md) for toolbox notes.
 
 ---
 
