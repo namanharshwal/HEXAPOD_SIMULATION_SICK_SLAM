@@ -20,6 +20,29 @@
 
 ---
 
+## Flagship 4K UHD Launch Film — ETHICAL ROBOTICS × NAMAN HARSHWAL
+
+[![ETHICAL ROBOTICS — HEXAPOD REV 3.0 4K UHD Showcase Film](videos/gifs/00_ethical_robotics_hexapod_ad.gif)](videos/00_ethical_robotics_hexapod_ad_full.mp4)
+
+> **Autoplaying GIF (`5.3 MB`, `540×304`) — click to watch the full 4K UHD film [`videos/00_ethical_robotics_hexapod_ad_full.mp4`](videos/00_ethical_robotics_hexapod_ad_full.mp4) (`3840×2160 @ 30 fps`, `66.0 s`, `48 kHz` stereo AAC, `50.6 MB`)**
+>
+> A complete end-to-end **4K UHD 3D commercial & engineering showcase** produced by **ETHICAL ROBOTICS · Naman Harshwal**, combining:
+> - **Opening & Finale (Native 4K Raytraced PBR):** Actual **REV 3.0 URDF** (`hexapod_rev3.usd`, all 69 real STL meshes) landing flush on all `11` spikes over a glowing cyan/gold studio plinth, rising with perpendicular tibia (`0.00°`), orbiting, and saluting!
+> - **Act 01 — MuJoCo Physics & PPO RL:** `1.5M`-step PPO locomotion, sit-to-stand IK & `12` zero-load seated gestures.
+> - **Act 02 — Gazebo 11 + RViz:** Real Lab 505 extruded walls alongside `45,000`-voxel 3D OctoMap & autonomous A* loop.
+> - **Act 03 — NVIDIA Isaac Sim 4.5:** Live 3D point cloud + 2D occupancy map formation (`0% → 97.3%`) & real `small_warehouse_digital_twin.usd` autonomous docking.
+> - **Act 04 — Sim-to-Real Physical Hardware:** 3-panel live triptych & dual-frame SLAM spotlight of the **real physical Hexapod REV 3.0** walking with the SICK `multiScan136` LiDAR and real-time 3D OctoMap!
+> - **Original Audio:** Synthesized `120 BPM` cinematic stereo soundtrack with beat-synced risers & sub-drop hits at every transition.
+
+<p align="center">
+  <a href="videos/00_ethical_robotics_hexapod_ad_full.mp4">
+    <img src="assets/ethical_robotics_ad_poster.png" alt="ETHICAL ROBOTICS — HEXAPOD REV 3.0 4K Film Poster" width="82%" />
+  </a><br/>
+  <em>Flagship 4K UHD showcase poster rendered natively from the actual REV 3.0 URDF (<code>hexapod_rev3.usd</code>).</em>
+</p>
+
+---
+
 ## Visual Gallery (Rendered Directly from the REV 3.0 URDF)
 
 | Upright Stand (`Z = 186.9 mm`, `0.00°` Vertical Tibia) | Mid-Transition (`femur = 0°`, `tibia = +90°`) |
@@ -84,10 +107,11 @@
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 5. Complete Live GIF & HD Video Gallery (Isaac Sim · Gazebo · RViz · MuJoCo)
+### 5. Complete Live GIF & HD Video Gallery (4K Film · Isaac Sim · Gazebo · RViz · MuJoCo)
 
-| Simulator / Demo | Animated GIF Preview (Click for Full HD MP4) | GIF / MP4 Size | What It Shows |
+| Simulator / Demo | Animated GIF Preview (Click for Full HD / 4K MP4) | GIF / MP4 Size | What It Shows |
 | :--- | :---: | :---: | :--- |
+| **4K UHD Launch Film** — Full 3D & Real Hardware | [![ETHICAL ROBOTICS 4K Launch Film GIF](videos/gifs/00_ethical_robotics_hexapod_ad.gif)](videos/00_ethical_robotics_hexapod_ad_full.mp4) | `5.3 MB` / `50.6 MB` | `3840×2160` @ `30 fps` + stereo soundtrack: 3D URDF hero landing, MuJoCo, Gazebo+RViz, Isaac Sim & 3 real robot videos |
 | **Isaac Sim 4.5** — Live 3D Cloud + 2D Map Formation | [![3D Point Cloud & 2D Map Formation GIF](videos/gifs/07_isaacsim_pointcloud_map_formation.gif)](videos/07_isaacsim_pointcloud_map_formation.mp4) | `5.3 MB` / `10.4 MB` | Dedicated 3-panel autonomous mapping (`0% → 97.3%`, `9,321` voxels, live 3D rays + orbiting cloud + 2D grid) |
 | **Isaac Sim 4.5** — Real Digital Twin Warehouse | [![Digital Twin Warehouse GIF](videos/gifs/06_isaacsim_digital_twin_warehouse.gif)](videos/06_isaacsim_digital_twin_warehouse.mp4) | `4.9 MB` / `9.1 MB` | Official `small_warehouse_digital_twin.usd`, realistic dock, halo-free walking, `97.6%` SLAM map & A* loop |
 | **Isaac Sim 4.5** — 3D Factory Mapping | [![Isaac Sim Factory GIF](videos/gifs/05_isaacsim_factory_mapping_nav.gif)](videos/05_isaacsim_factory_mapping_nav.mp4) | `4.6 MB` / `12 MB` | Offline procedural 3D factory (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
