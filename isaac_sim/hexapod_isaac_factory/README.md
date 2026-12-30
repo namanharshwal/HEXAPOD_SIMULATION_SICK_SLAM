@@ -20,9 +20,14 @@ A self-contained, simulation-only **NVIDIA Isaac Sim (4.5 / 5.x / 2026)** packag
 
 ## Quick Start
 ```bash
+# 1. REAL NVIDIA Digital Twin Warehouse (small_warehouse_digital_twin.usd) + Industrial Dock + Halo-Free Walking:
+bash launch_dtw_warehouse.sh
+
+# 2. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
 bash launch_factory_live.sh
 ```
 Or from the separate workspace folder `/home/nammy/hexapod_isaac_factory_ws`:
 ```bash
+bash /home/nammy/hexapod_isaac_factory_ws/launch_dtw_warehouse.sh
 bash /home/nammy/hexapod_isaac_factory_ws/launch_factory_live.sh
 ```

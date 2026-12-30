@@ -147,8 +147,7 @@ class LiveFactoryMapper:
 
     def coverage_pct(self) -> float:
         known = int(np.sum(self.occ_grid >= 0))
-        # Factory interior covers ~20*16 / (21*17) ≈ 89.6% of grid
-        interior_cells = max(1.0, (20.0 * 16.0) / (self.res * self.res))
+        interior_cells = max(1.0, ((self.xmax - self.xmin - 1.0) * (self.ymax - self.ymin - 1.0)) / (self.res * self.res))
         return min(100.0, 100.0 * known / interior_cells)
 
     def plan_astar(self, start_xy, goal_xy, inflate_m: float = 0.58, step_stride: int = 3):

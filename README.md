@@ -39,7 +39,17 @@
 
 ## Demo Videos & Autonomous Navigation Showcases
 
-### 1. NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping (`SICK multiScan136`) & A* Docking Loop
+### 1. NVIDIA Isaac Sim 4.5 — REAL Digital Twin Warehouse (`small_warehouse_digital_twin.usd`), Custom Dock & Halo-Free Autonomous A* Navigation
+[![NVIDIA Isaac Sim 4.5 — Digital Twin Warehouse Autonomous Mapping & Docking](videos/preview_v6_dtw_warehouse.png)](videos/06_isaacsim_digital_twin_warehouse.mp4)
+
+> **Click image to play [`videos/06_isaacsim_digital_twin_warehouse.mp4`](videos/06_isaacsim_digital_twin_warehouse.mp4) (`1280×792`, H.264, `82.5 s`, `9.1 MB`)** — Running inside NVIDIA's official photorealistic **`small_warehouse_digital_twin.usd`** (real steel pallet racks, AprilTags, `HESAI` / `DGX Station A100` / `DRIVE CONSTELLATION` crates, purple totes, hazard tape & wire-mesh office cage) with a **custom realistic brushed-aluminum industrial charging dock** at `(-3.80, -5.50)`, **zero fake blue octagon halo**, and a **realistic stride-matched 18-DOF Pentapod Wave gait** (`0.48 m/s`). Autonomously maps **`97.6%`** of the warehouse (**`9,877` height-colored 3D voxels**, exact `X=[-5.60, 0.50]`, `Y=[-6.46, 1.94]`), saves `small_warehouse_map.{pgm,yaml}` + `small_warehouse_pointcloud_3d.ply`, executes inflated A* waypoint following with gestures (`Right Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`), and docks smoothly back over the copper charging coil to sit flush on all `11` spikes!
+
+<p align="center">
+  <img src="assets/dtw_warehouse_map_overlay.png" alt="Digital Twin Warehouse 2D Map + 3D MultiScan136 Point Cloud + A* Loop" width="54%" /><br/>
+  <em>Live-mapped 2D Occupancy Grid (<code>small_warehouse_map.pgm</code>, <code>0.06 m/px</code>) &amp; <code>9,877</code>-voxel height-colored 3D point cloud inside NVIDIA's real <code>small_warehouse_digital_twin.usd</code>, showing every rack upright, crate stack, purple bin pallet, security gate frame &amp; closed A* loop from <code>DOCK_HOME</code>.</em>
+</p>
+
+### 2. NVIDIA Isaac Sim 4.5 — Procedural 3D Factory Autonomous Mapping (`SICK multiScan136`) & A* Docking Loop
 [![NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping & A* Navigation](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4)
 
 > **Click image to play [`videos/05_isaacsim_factory_mapping_nav.mp4`](videos/05_isaacsim_factory_mapping_nav.mp4) (`1280×796`, H.264, `91.5 s`, `12 MB`)** — Inside a custom procedural **`20 m × 16 m` 3D industrial factory** (docking station, 3-tier pallet racks, dual belt conveyor, CNC machining cell, central steel column, bollards & east loading bay), the **18-DOF Hexapod REV 3.0** boots seated flush on all `11` landing spikes at **`DOCK_HOME`**, stands vertically (`0°` tibia), autonomously maps **`97.0%`** of the factory (**`15,135` height-colored 3D voxels**, exact `X=[-4.00, 16.00]`, `Y=[-8.00, 8.00]`, `0%` self-hit / noise!), saves `factory_map.{pgm,yaml}` + `factory_pointcloud_3d.ply`, then executes an **autonomous A* waypoint mission** with real-robot-data gestures (`Right Paw Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`) and docks flush back at `DOCK_HOME`.
@@ -49,7 +59,7 @@
   <em>Exact 2D Occupancy Grid (<code>factory_map.pgm</code>, <code>0.10 m/px</code>) &amp; <code>15,135</code>-voxel height-colored 3D point cloud mapped autonomously inside Isaac Sim 4.5 — clearly resolving all 4 safety bollards, central pillar, docking arch, pallet racks, dual conveyor line, CNC cell, electrical cabinets &amp; loading bay pallets.</em>
 </p>
 
-### 2. Real Lab 505 Map + 3D OctoMap Point Cloud Autonomous Navigation (Gazebo Classic + RViz)
+### 3. Real Lab 505 Map + 3D OctoMap Point Cloud Autonomous Navigation (Gazebo Classic + RViz)
 [![Autonomous Navigation in Real Lab 505 Map — Gazebo Classic & RViz](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4)
 
 > **Click image to play [`videos/04_autonomous_nav_lab505_gazebo_rviz.mp4`](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) (`1920×796`, H.264, `90 s`, `3.1 MB`)** — Side-by-side **Gazebo Classic** (exact 2D-merged extruded Lab 505 walls, `0.99` RTF) and **RViz** (`377×500` real `/map`, `45,000` height-colored 3D OctoMap voxels from `lab_505_marik_center.bt`, live `360°` SICK `/scan`, cyan A* loop, amber trail, and Hexapod REV 3.0 executing sit/stand & real-robot-data gestures across 4 verified waypoints (`27.10 m`, `≥ 1.18 m` wall clearance)).
@@ -59,11 +69,12 @@
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 3. Complete Demo Video Gallery (All 5 Recorded Sessions)
+### 4. Complete Demo Video Gallery (All 6 Recorded Sessions)
 
 | Video | Preview | Duration / Size | What It Shows |
 | :--- | :---: | :---: | :--- |
-| [**`05_isaacsim_factory_mapping_nav.mp4`**](videos/05_isaacsim_factory_mapping_nav.mp4) | [![Isaac Sim Factory](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4) | `91.5 s` / `12 MB` | **Isaac Sim 4.5** 3D factory live mapping (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
+| [**`06_isaacsim_digital_twin_warehouse.mp4`**](videos/06_isaacsim_digital_twin_warehouse.mp4) | [![Digital Twin Warehouse](videos/preview_v6_dtw_warehouse.png)](videos/06_isaacsim_digital_twin_warehouse.mp4) | `82.5 s` / `9.1 MB` | **Isaac Sim 4.5 REAL Digital Twin Warehouse**, industrial dock, halo-free stride-matched walking, `97.6%` SLAM map & A* loop |
+| [**`05_isaacsim_factory_mapping_nav.mp4`**](videos/05_isaacsim_factory_mapping_nav.mp4) | [![Isaac Sim Factory](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4) | `91.5 s` / `12 MB` | **Isaac Sim 4.5** offline procedural 3D factory (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
 | [**`04_autonomous_nav_lab505_gazebo_rviz.mp4`**](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | [![Lab 505 Nav](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `90 s` / `3.1 MB` | **Gazebo + RViz** real Lab 505 map + 3D OctoMap cloud autonomous A* loop & waypoint gestures |
 | [**`01_sit_stand_teleop_full.mp4`**](videos/01_sit_stand_teleop_full.mp4) | [![Sit Stand Teleop](videos/preview_v1_stand.png)](videos/01_sit_stand_teleop_full.mp4) | `4.9 MB` | Smooth 11-spike flush sit ↔ perpendicular-tibia stand (`Z=186.9 mm`), omni teleop & HUD telemetry |
 | [**`02_seated_gestures_showcase.mp4`**](videos/02_seated_gestures_showcase.mp4) | [![Seated Gestures](videos/preview_v2_double_wave.png)](videos/02_seated_gestures_showcase.mp4) | `5.1 MB` | All 12 zero-load seated gestures perched on the 11 landing spikes (`0.00°` tilt) |
@@ -549,7 +560,10 @@ bash scripts/launch_isaac.sh --mode walk --gait tripod --cycle-s 1.3
 bash scripts/launch_isaac.sh --mode sit_stand
 bash scripts/launch_isaac.sh --mode walk --enable-ros2    # streams /scan, /imu/data, /tf -> RViz2!
 
-# Standalone 3D Factory Autonomous Mapping (16-ch SICK multiScan136) + A* Waypoint Nav + Docking:
+# REAL NVIDIA Digital Twin Warehouse (small_warehouse_digital_twin.usd) + Realistic Dock + Halo-Free Walking:
+bash isaac_sim/hexapod_isaac_factory/launch_dtw_warehouse.sh
+
+# Offline Procedural 3D Factory Autonomous Mapping (zero downloads!) + A* Waypoint Nav + Docking:
 bash isaac_sim/hexapod_isaac_factory/launch_factory_live.sh
 # Also saves factory_map.{pgm,yaml} + factory_pointcloud_3d.ply into isaac_sim/hexapod_isaac_factory/maps/!
 ```
