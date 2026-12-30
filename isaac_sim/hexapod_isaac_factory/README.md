@@ -34,7 +34,10 @@ bash launch_multi_env.sh --env hospital --nav-speed 1.15
 # 4. Army Forest Grassy Terrain Recon (real NVIDIA trees/shrubs, undulating hills, slope-aware SLAM):
 bash launch_army_forest.sh --nav-speed 1.05
 
-# 5. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
+# 5. EXTREME Army Off-Road Proving Ground (rock steps, moguls, ridge, rubble scree, ravine, PhysX foot solver):
+bash launch_army_extreme.sh --nav-speed 1.05
+
+# 6. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
 bash launch_factory_live.sh
 ```
 Or from the separate workspace folder `/home/nammy/hexapod_isaac_factory_ws`:
