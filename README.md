@@ -40,9 +40,9 @@
 ## Demo Videos & Autonomous Navigation Showcases
 
 ### 1. NVIDIA Isaac Sim 4.5 — REAL Digital Twin Warehouse (`small_warehouse_digital_twin.usd`), Custom Dock & Halo-Free Autonomous A* Navigation
-[![NVIDIA Isaac Sim 4.5 — Digital Twin Warehouse Autonomous Mapping & Docking](videos/preview_v6_dtw_warehouse.png)](videos/06_isaacsim_digital_twin_warehouse.mp4)
+[![NVIDIA Isaac Sim 4.5 — Digital Twin Warehouse Autonomous Mapping & Docking](videos/gifs/06_isaacsim_digital_twin_warehouse.gif)](videos/06_isaacsim_digital_twin_warehouse.mp4)
 
-> **Click image to play [`videos/06_isaacsim_digital_twin_warehouse.mp4`](videos/06_isaacsim_digital_twin_warehouse.mp4) (`1280×792`, H.264, `82.5 s`, `9.1 MB`)** — Running inside NVIDIA's official photorealistic **`small_warehouse_digital_twin.usd`** (real steel pallet racks, AprilTags, `HESAI` / `DGX Station A100` / `DRIVE CONSTELLATION` crates, purple totes, hazard tape & wire-mesh office cage) with a **custom realistic brushed-aluminum industrial charging dock** at `(-3.80, -5.50)`, **zero fake blue octagon halo**, and a **realistic stride-matched 18-DOF Pentapod Wave gait** (`0.48 m/s`). Autonomously maps **`97.6%`** of the warehouse (**`9,877` height-colored 3D voxels**, exact `X=[-5.60, 0.50]`, `Y=[-6.46, 1.94]`), saves `small_warehouse_map.{pgm,yaml}` + `small_warehouse_pointcloud_3d.ply`, executes inflated A* waypoint following with gestures (`Right Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`), and docks smoothly back over the copper charging coil to sit flush on all `11` spikes!
+> **Autoplaying GIF (`4.9 MB`) — click to open full HD [`videos/06_isaacsim_digital_twin_warehouse.mp4`](videos/06_isaacsim_digital_twin_warehouse.mp4) (`1280×792`, H.264, `82.5 s`, `9.1 MB`)** — Running inside NVIDIA's official photorealistic **`small_warehouse_digital_twin.usd`** (real steel pallet racks, AprilTags, `HESAI` / `DGX Station A100` / `DRIVE CONSTELLATION` crates, purple totes, hazard tape & wire-mesh office cage) with a **custom realistic brushed-aluminum industrial charging dock** at `(-3.80, -5.50)`, **zero fake blue octagon halo**, and a **realistic stride-matched 18-DOF Pentapod Wave gait** (`0.48 m/s`). Autonomously maps **`97.6%`** of the warehouse (**`9,877` height-colored 3D voxels**, exact `X=[-5.60, 0.50]`, `Y=[-6.46, 1.94]`), saves `small_warehouse_map.{pgm,yaml}` + `small_warehouse_pointcloud_3d.ply`, executes inflated A* waypoint following with gestures (`Right Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`), and docks smoothly back over the copper charging coil to sit flush on all `11` spikes!
 
 <p align="center">
   <img src="assets/dtw_warehouse_map_overlay.png" alt="Digital Twin Warehouse 2D Map + 3D MultiScan136 Point Cloud + A* Loop" width="54%" /><br/>
@@ -50,9 +50,9 @@
 </p>
 
 ### 2. NVIDIA Isaac Sim 4.5 — Procedural 3D Factory Autonomous Mapping (`SICK multiScan136`) & A* Docking Loop
-[![NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping & A* Navigation](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4)
+[![NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping & A* Navigation](videos/gifs/05_isaacsim_factory_mapping_nav.gif)](videos/05_isaacsim_factory_mapping_nav.mp4)
 
-> **Click image to play [`videos/05_isaacsim_factory_mapping_nav.mp4`](videos/05_isaacsim_factory_mapping_nav.mp4) (`1280×796`, H.264, `91.5 s`, `12 MB`)** — Inside a custom procedural **`20 m × 16 m` 3D industrial factory** (docking station, 3-tier pallet racks, dual belt conveyor, CNC machining cell, central steel column, bollards & east loading bay), the **18-DOF Hexapod REV 3.0** boots seated flush on all `11` landing spikes at **`DOCK_HOME`**, stands vertically (`0°` tibia), autonomously maps **`97.0%`** of the factory (**`15,135` height-colored 3D voxels**, exact `X=[-4.00, 16.00]`, `Y=[-8.00, 8.00]`, `0%` self-hit / noise!), saves `factory_map.{pgm,yaml}` + `factory_pointcloud_3d.ply`, then executes an **autonomous A* waypoint mission** with real-robot-data gestures (`Right Paw Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`) and docks flush back at `DOCK_HOME`.
+> **Autoplaying GIF (`4.6 MB`) — click to open full HD [`videos/05_isaacsim_factory_mapping_nav.mp4`](videos/05_isaacsim_factory_mapping_nav.mp4) (`1280×796`, H.264, `91.5 s`, `12 MB`)** — Inside a custom procedural **`20 m × 16 m` 3D industrial factory** (docking station, 3-tier pallet racks, dual belt conveyor, CNC machining cell, central steel column, bollards & east loading bay), the **18-DOF Hexapod REV 3.0** boots seated flush on all `11` landing spikes at **`DOCK_HOME`**, stands vertically (`0°` tibia), autonomously maps **`97.0%`** of the factory (**`15,135` height-colored 3D voxels**, exact `X=[-4.00, 16.00]`, `Y=[-8.00, 8.00]`, `0%` self-hit / noise!), saves `factory_map.{pgm,yaml}` + `factory_pointcloud_3d.ply`, then executes an **autonomous A* waypoint mission** with real-robot-data gestures (`Right Paw Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`) and docks flush back at `DOCK_HOME`.
 
 <p align="center">
   <img src="assets/factory_map_pointcloud_topdown.png" alt="Isaac Sim 3D Factory Mapped 2D Occupancy Grid + 3D Point Cloud + A* Loop" width="66%" /><br/>
@@ -60,25 +60,25 @@
 </p>
 
 ### 3. Real Lab 505 Map + 3D OctoMap Point Cloud Autonomous Navigation (Gazebo Classic + RViz)
-[![Autonomous Navigation in Real Lab 505 Map — Gazebo Classic & RViz](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4)
+[![Autonomous Navigation in Real Lab 505 Map — Gazebo Classic & RViz](videos/gifs/04_gazebo_rviz_lab505_nav.gif)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4)
 
-> **Click image to play [`videos/04_autonomous_nav_lab505_gazebo_rviz.mp4`](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) (`1920×796`, H.264, `90 s`, `3.1 MB`)** — Side-by-side **Gazebo Classic** (exact 2D-merged extruded Lab 505 walls, `0.99` RTF) and **RViz** (`377×500` real `/map`, `45,000` height-colored 3D OctoMap voxels from `lab_505_marik_center.bt`, live `360°` SICK `/scan`, cyan A* loop, amber trail, and Hexapod REV 3.0 executing sit/stand & real-robot-data gestures across 4 verified waypoints (`27.10 m`, `≥ 1.18 m` wall clearance)).
+> **Autoplaying GIF (`2.1 MB`, `960×398`) — click to open full HD [`videos/04_autonomous_nav_lab505_gazebo_rviz.mp4`](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) (`1920×796`, H.264, `90 s`, `3.1 MB`)** — Side-by-side **Gazebo Classic** (exact 2D-merged extruded Lab 505 walls, `0.99` RTF) and **RViz** (`377×500` real `/map`, `45,000` height-colored 3D OctoMap voxels from `lab_505_marik_center.bt`, live `360°` SICK `/scan`, cyan A* loop, amber trail, and Hexapod REV 3.0 executing sit/stand & real-robot-data gestures across 4 verified waypoints (`27.10 m`, `≥ 1.18 m` wall clearance)).
 
 <p align="center">
   <img src="assets/lab505_map_octomap_overlay.png" alt="Lab 505 2D Map + 3D OctoMap Point Cloud Alignment (0.00 m Offset)" width="58%" /><br/>
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 4. Complete Demo Video Gallery (All 6 Recorded Sessions)
+### 4. Complete Live GIF & HD Video Gallery (Isaac Sim · Gazebo · RViz · MuJoCo)
 
-| Video | Preview | Duration / Size | What It Shows |
+| Simulator / Demo | Animated GIF Preview (Click for Full HD MP4) | GIF / MP4 Size | What It Shows |
 | :--- | :---: | :---: | :--- |
-| [**`06_isaacsim_digital_twin_warehouse.mp4`**](videos/06_isaacsim_digital_twin_warehouse.mp4) | [![Digital Twin Warehouse](videos/preview_v6_dtw_warehouse.png)](videos/06_isaacsim_digital_twin_warehouse.mp4) | `82.5 s` / `9.1 MB` | **Isaac Sim 4.5 REAL Digital Twin Warehouse**, industrial dock, halo-free stride-matched walking, `97.6%` SLAM map & A* loop |
-| [**`05_isaacsim_factory_mapping_nav.mp4`**](videos/05_isaacsim_factory_mapping_nav.mp4) | [![Isaac Sim Factory](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4) | `91.5 s` / `12 MB` | **Isaac Sim 4.5** offline procedural 3D factory (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
-| [**`04_autonomous_nav_lab505_gazebo_rviz.mp4`**](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | [![Lab 505 Nav](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `90 s` / `3.1 MB` | **Gazebo + RViz** real Lab 505 map + 3D OctoMap cloud autonomous A* loop & waypoint gestures |
-| [**`01_sit_stand_teleop_full.mp4`**](videos/01_sit_stand_teleop_full.mp4) | [![Sit Stand Teleop](videos/preview_v1_stand.png)](videos/01_sit_stand_teleop_full.mp4) | `4.9 MB` | Smooth 11-spike flush sit ↔ perpendicular-tibia stand (`Z=186.9 mm`), omni teleop & HUD telemetry |
-| [**`02_seated_gestures_showcase.mp4`**](videos/02_seated_gestures_showcase.mp4) | [![Seated Gestures](videos/preview_v2_double_wave.png)](videos/02_seated_gestures_showcase.mp4) | `5.1 MB` | All 12 zero-load seated gestures perched on the 11 landing spikes (`0.00°` tilt) |
-| [**`03_combined_complete_demo.mp4`**](videos/03_combined_complete_demo.mp4) | [![Combined Demo](assets/gallery_stand_perpendicular.png)](videos/03_combined_complete_demo.mp4) | `9.9 MB` | Complete combined MuJoCo training, locomotion, sit/stand & gesture showcase reel |
+| **Isaac Sim 4.5** — Real Digital Twin Warehouse | [![Digital Twin Warehouse GIF](videos/gifs/06_isaacsim_digital_twin_warehouse.gif)](videos/06_isaacsim_digital_twin_warehouse.mp4) | `4.9 MB` / `9.1 MB` | Official `small_warehouse_digital_twin.usd`, realistic dock, halo-free walking, `97.6%` SLAM map & A* loop |
+| **Isaac Sim 4.5** — 3D Factory Mapping | [![Isaac Sim Factory GIF](videos/gifs/05_isaacsim_factory_mapping_nav.gif)](videos/05_isaacsim_factory_mapping_nav.mp4) | `4.6 MB` / `12 MB` | Offline procedural 3D factory (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
+| **Gazebo Classic + RViz** — Lab 505 Autonomous Nav | [![Gazebo RViz Lab 505 GIF](videos/gifs/04_gazebo_rviz_lab505_nav.gif)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `2.1 MB` / `3.1 MB` | Side-by-side real Lab 505 extruded walls + `/map` + `45k` 3D OctoMap + live `/scan` + A* loop |
+| **MuJoCo** — Sit/Stand & PPO RL Teleop | [![MuJoCo Sit Stand Teleop GIF](videos/gifs/01_mujoco_sit_stand_teleop.gif)](videos/01_sit_stand_teleop_full.mp4) | `3.8 MB` / `4.9 MB` | Smooth 11-spike flush sit ↔ perpendicular-tibia stand (`Z=186.9 mm`), omni RL teleop & live HUD |
+| **MuJoCo** — 12 Seated Gestures on 11 Spikes | [![MuJoCo Seated Gestures GIF](videos/gifs/02_mujoco_seated_gestures.gif)](videos/02_seated_gestures_showcase.mp4) | `4.7 MB` / `5.1 MB` | All 12 zero-load seated gestures perched on the 11 landing spikes (`0.00°` tilt) |
+| **MuJoCo** — Complete Training & Demo Reel | [![MuJoCo Complete Demo GIF](videos/gifs/03_mujoco_complete_demo.gif)](videos/03_combined_complete_demo.mp4) | `3.8 MB` / `9.9 MB` | Full combined MuJoCo training, locomotion, sit/stand & gesture showcase reel |
 
 ---
 
