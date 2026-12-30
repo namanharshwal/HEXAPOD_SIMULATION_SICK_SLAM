@@ -26,7 +26,12 @@ bash launch_dtw_warehouse.sh
 # 2. Record 3-panel Autonomous Mapping (Isaac Sim + live orbiting 3D Point Cloud + live 2D Map):
 bash launch_dtw_mapping_showcase.sh
 
-# 3. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
+# 3. Multi-Environment Autonomous Mapping + A* Nav (warehouse_forklifts | office | hospital):
+bash launch_multi_env.sh --env warehouse_forklifts --nav-speed 1.15
+bash launch_multi_env.sh --env office --nav-speed 1.15
+bash launch_multi_env.sh --env hospital --nav-speed 1.15
+
+# 4. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
 bash launch_factory_live.sh
 ```
 Or from the separate workspace folder `/home/nammy/hexapod_isaac_factory_ws`:

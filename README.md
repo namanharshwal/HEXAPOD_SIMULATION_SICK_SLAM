@@ -107,11 +107,24 @@
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 5. Complete Live GIF & HD Video Gallery (4K Film · Isaac Sim · Gazebo · RViz · MuJoCo)
+### 5. Isaac Sim 4.5 Multi-Environment Autonomous Mapping & Navigation Benchmarks (3 Official Worlds)
+
+Using one unified runner ([`run_multi_env_autonomy.py`](isaac_sim/hexapod_isaac_factory/hexapod_isaac_factory/run_multi_env_autonomy.py) / `bash isaac_sim/hexapod_isaac_factory/launch_multi_env.sh --env <name>`), the **18-DOF Hexapod REV 3.0** autonomously boots from its realistic charging dock, maps each world (`SICK multiScan136` → live 3D point cloud + 2D grid), plans inflated **A\* routes** directly on its own map, performs gestures, and docks back flush on all `11` spikes:
+
+| Environment (Official NVIDIA USD) | Autoplaying Live GIF (Click for Full 3-Panel MP4) | Final 2D Map + 3D Cloud + A\* Overlay | Stats |
+| :--- | :---: | :---: | :--- |
+| **Industrial Forklift Warehouse**<br/>`warehouse_with_forklifts.usd` | [![Forklift Warehouse Autonomy GIF](videos/gifs/08_isaacsim_forklift_warehouse.gif)](videos/08_isaacsim_forklift_warehouse.mp4) | <img src="assets/forklift_warehouse_map_overlay.png" width="240" alt="Forklift Warehouse Map Overlay"/> | **`7,538`** voxels · **`78.9%`** mapped · `59.4 s` (`9.1 MB`) — sharply resolves pallet racks & both parked forklifts w/ forks |
+| **Corporate Office**<br/>`office.usd` | [![Corporate Office Autonomy GIF](videos/gifs/09_isaacsim_office.gif)](videos/09_isaacsim_office.mp4) | <img src="assets/office_map_overlay.png" width="240" alt="Corporate Office Map Overlay"/> | **`19,536`** voxels · **`82.3%`** mapped · `51.6 s` (`9.5 MB`) — sunlit marble lobby, curved conference pod & indoor plants |
+| **Hospital Atrium & Ward**<br/>`hospital.usd` | [![Hospital Autonomy GIF](videos/gifs/10_isaacsim_hospital.gif)](videos/10_isaacsim_hospital.mp4) | <img src="assets/hospital_map_overlay.png" width="240" alt="Hospital Map Overlay"/> | **`18,512`** voxels · **`73.6%`** mapped · `61.0 s` (`19 MB`) — atrium windows, waiting area, north ward rooms & east staircase |
+
+### 6. Complete Live GIF & HD Video Gallery (4K Film · 6 Isaac Sim Worlds · Gazebo · RViz · MuJoCo)
 
 | Simulator / Demo | Animated GIF Preview (Click for Full HD / 4K MP4) | GIF / MP4 Size | What It Shows |
 | :--- | :---: | :---: | :--- |
 | **4K UHD Launch Film** — Full 3D & Real Hardware | [![ETHICAL ROBOTICS 4K Launch Film GIF](videos/gifs/00_ethical_robotics_hexapod_ad.gif)](videos/00_ethical_robotics_hexapod_ad_full.mp4) | `5.3 MB` / `50.6 MB` | `3840×2160` @ `30 fps` + stereo soundtrack: 3D URDF hero landing, MuJoCo, Gazebo+RViz, Isaac Sim & 3 real robot videos |
+| **Isaac Sim 4.5** — Forklift Warehouse (Full Mission) | [![Forklift Warehouse GIF](videos/gifs/08_isaacsim_forklift_warehouse.gif)](videos/08_isaacsim_forklift_warehouse.mp4) | `3.8 MB` / `9.1 MB` | `warehouse_with_forklifts.usd`: `7,538` voxels, `78.9%` map & A* loop around both forklifts |
+| **Isaac Sim 4.5** — Corporate Office (Full Mission) | [![Corporate Office GIF](videos/gifs/09_isaacsim_office.gif)](videos/09_isaacsim_office.mp4) | `5.4 MB` / `9.5 MB` | `office.usd`: `19,536` voxels, `82.3%` map & A* loop around central conference pod |
+| **Isaac Sim 4.5** — Hospital Atrium & Ward (Full Mission) | [![Hospital GIF](videos/gifs/10_isaacsim_hospital.gif)](videos/10_isaacsim_hospital.mp4) | `5.5 MB` / `19 MB` | `hospital.usd`: `18,512` voxels, `73.6%` map, ward patrol w/ work-light & staircase mapping |
 | **Isaac Sim 4.5** — Live 3D Cloud + 2D Map Formation | [![3D Point Cloud & 2D Map Formation GIF](videos/gifs/07_isaacsim_pointcloud_map_formation.gif)](videos/07_isaacsim_pointcloud_map_formation.mp4) | `5.3 MB` / `10.4 MB` | Dedicated 3-panel autonomous mapping (`0% → 97.3%`, `9,321` voxels, live 3D rays + orbiting cloud + 2D grid) |
 | **Isaac Sim 4.5** — Real Digital Twin Warehouse | [![Digital Twin Warehouse GIF](videos/gifs/06_isaacsim_digital_twin_warehouse.gif)](videos/06_isaacsim_digital_twin_warehouse.mp4) | `4.9 MB` / `9.1 MB` | Official `small_warehouse_digital_twin.usd`, realistic dock, halo-free walking, `97.6%` SLAM map & A* loop |
 | **Isaac Sim 4.5** — 3D Factory Mapping | [![Isaac Sim Factory GIF](videos/gifs/05_isaacsim_factory_mapping_nav.gif)](videos/05_isaacsim_factory_mapping_nav.mp4) | `4.6 MB` / `12 MB` | Offline procedural 3D factory (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
