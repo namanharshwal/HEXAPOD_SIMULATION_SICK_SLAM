@@ -37,9 +37,19 @@
 
 ---
 
-## Demo Videos & Real-Map Autonomous Navigation (Lab 505)
+## Demo Videos & Autonomous Navigation Showcases
 
-### 1. Autonomous Navigation in Real Lab 505 Map + 3D OctoMap Point Cloud (Gazebo Classic + RViz)
+### 1. NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping (`SICK multiScan136`) & A* Docking Loop
+[![NVIDIA Isaac Sim 4.5 — 3D Factory Autonomous Mapping & A* Navigation](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4)
+
+> **Click image to play [`videos/05_isaacsim_factory_mapping_nav.mp4`](videos/05_isaacsim_factory_mapping_nav.mp4) (`1280×796`, H.264, `91.5 s`, `12 MB`)** — Inside a custom procedural **`20 m × 16 m` 3D industrial factory** (docking station, 3-tier pallet racks, dual belt conveyor, CNC machining cell, central steel column, bollards & east loading bay), the **18-DOF Hexapod REV 3.0** boots seated flush on all `11` landing spikes at **`DOCK_HOME`**, stands vertically (`0°` tibia), autonomously maps **`97.0%`** of the factory (**`15,135` height-colored 3D voxels**, exact `X=[-4.00, 16.00]`, `Y=[-8.00, 8.00]`, `0%` self-hit / noise!), saves `factory_map.{pgm,yaml}` + `factory_pointcloud_3d.ply`, then executes an **autonomous A* waypoint mission** with real-robot-data gestures (`Right Paw Wave`, `Sit + Double Wave + Clap`, `Salute + 360° Scan`) and docks flush back at `DOCK_HOME`.
+
+<p align="center">
+  <img src="assets/factory_map_pointcloud_topdown.png" alt="Isaac Sim 3D Factory Mapped 2D Occupancy Grid + 3D Point Cloud + A* Loop" width="66%" /><br/>
+  <em>Exact 2D Occupancy Grid (<code>factory_map.pgm</code>, <code>0.10 m/px</code>) &amp; <code>15,135</code>-voxel height-colored 3D point cloud mapped autonomously inside Isaac Sim 4.5 — clearly resolving all 4 safety bollards, central pillar, docking arch, pallet racks, dual conveyor line, CNC cell, electrical cabinets &amp; loading bay pallets.</em>
+</p>
+
+### 2. Real Lab 505 Map + 3D OctoMap Point Cloud Autonomous Navigation (Gazebo Classic + RViz)
 [![Autonomous Navigation in Real Lab 505 Map — Gazebo Classic & RViz](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4)
 
 > **Click image to play [`videos/04_autonomous_nav_lab505_gazebo_rviz.mp4`](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) (`1920×796`, H.264, `90 s`, `3.1 MB`)** — Side-by-side **Gazebo Classic** (exact 2D-merged extruded Lab 505 walls, `0.99` RTF) and **RViz** (`377×500` real `/map`, `45,000` height-colored 3D OctoMap voxels from `lab_505_marik_center.bt`, live `360°` SICK `/scan`, cyan A* loop, amber trail, and Hexapod REV 3.0 executing sit/stand & real-robot-data gestures across 4 verified waypoints (`27.10 m`, `≥ 1.18 m` wall clearance)).
@@ -49,11 +59,12 @@
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 2. MuJoCo Physics, Sit/Stand, Teleop & Seated Gestures Videos
+### 3. Complete Demo Video Gallery (All 5 Recorded Sessions)
 
 | Video | Preview | Duration / Size | What It Shows |
 | :--- | :---: | :---: | :--- |
-| [**`04_autonomous_nav_lab505_gazebo_rviz.mp4`**](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | [![Lab 505 Nav](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `90 s` / `3.1 MB` | Real Lab 505 map + 3D OctoMap cloud + Gazebo + RViz autonomous A* loop & waypoint gestures |
+| [**`05_isaacsim_factory_mapping_nav.mp4`**](videos/05_isaacsim_factory_mapping_nav.mp4) | [![Isaac Sim Factory](videos/preview_v5_isaacsim_factory.png)](videos/05_isaacsim_factory_mapping_nav.mp4) | `91.5 s` / `12 MB` | **Isaac Sim 4.5** 3D factory live mapping (`15,135` voxels, `97.0%` cov), A* loop, gestures & dock return |
+| [**`04_autonomous_nav_lab505_gazebo_rviz.mp4`**](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | [![Lab 505 Nav](videos/preview_v4_lab505_nav.png)](videos/04_autonomous_nav_lab505_gazebo_rviz.mp4) | `90 s` / `3.1 MB` | **Gazebo + RViz** real Lab 505 map + 3D OctoMap cloud autonomous A* loop & waypoint gestures |
 | [**`01_sit_stand_teleop_full.mp4`**](videos/01_sit_stand_teleop_full.mp4) | [![Sit Stand Teleop](videos/preview_v1_stand.png)](videos/01_sit_stand_teleop_full.mp4) | `4.9 MB` | Smooth 11-spike flush sit ↔ perpendicular-tibia stand (`Z=186.9 mm`), omni teleop & HUD telemetry |
 | [**`02_seated_gestures_showcase.mp4`**](videos/02_seated_gestures_showcase.mp4) | [![Seated Gestures](videos/preview_v2_double_wave.png)](videos/02_seated_gestures_showcase.mp4) | `5.1 MB` | All 12 zero-load seated gestures perched on the 11 landing spikes (`0.00°` tilt) |
 | [**`03_combined_complete_demo.mp4`**](videos/03_combined_complete_demo.mp4) | [![Combined Demo](assets/gallery_stand_perpendicular.png)](videos/03_combined_complete_demo.mp4) | `9.9 MB` | Complete combined MuJoCo training, locomotion, sit/stand & gesture showcase reel |
@@ -62,7 +73,7 @@
 
 ## Table of Contents
 
-- [Demo Videos & Real-Map Autonomous Navigation (Lab 505)](#demo-videos--real-map-autonomous-navigation-lab-505)
+- [Demo Videos & Autonomous Navigation Showcases](#demo-videos--autonomous-navigation-showcases)
 - [Course Overview & Learning Outcomes](#course-overview--learning-outcomes)
 - [Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)](#module-0--universal-ubuntu--rosros-2-compatibility-matrix-20182026)
 - [Module 1 — Repository Architecture](#module-1--repository-architecture)
@@ -537,7 +548,13 @@ bash scripts/launch_isaac.sh --mode walk --gait wave
 bash scripts/launch_isaac.sh --mode walk --gait tripod --cycle-s 1.3
 bash scripts/launch_isaac.sh --mode sit_stand
 bash scripts/launch_isaac.sh --mode walk --enable-ros2    # streams /scan, /imu/data, /tf -> RViz2!
+
+# Standalone 3D Factory Autonomous Mapping (16-ch SICK multiScan136) + A* Waypoint Nav + Docking:
+bash isaac_sim/hexapod_isaac_factory/launch_factory_live.sh
+# Also saves factory_map.{pgm,yaml} + factory_pointcloud_3d.ply into isaac_sim/hexapod_isaac_factory/maps/!
 ```
+
+See [`isaac_sim/hexapod_isaac_factory/README.md`](isaac_sim/hexapod_isaac_factory/README.md) for the standalone package (`pyproject.toml` + `package.xml`, factory layout, docking & gesture sequence).
 
 For massively parallel GPU RL (`1,024–4,096` robots simultaneously), import `build_isaaclab_articulation_cfg()` from [`isaac_sim/isaac_hexapod_cfg.py`](isaac_sim/isaac_hexapod_cfg.py). See [`isaac_sim/README.md`](isaac_sim/README.md) for details.
 

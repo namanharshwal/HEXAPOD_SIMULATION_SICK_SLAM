@@ -106,7 +106,7 @@ def main():
 
     try:
         from isaacsim.core.api import World
-        from isaacsim.core.api.articulations import Articulation
+        from isaacsim.core.prims import SingleArticulation as Articulation
         from isaacsim.core.utils.stage import add_reference_to_stage
     except ImportError:
         from omni.isaac.core import World

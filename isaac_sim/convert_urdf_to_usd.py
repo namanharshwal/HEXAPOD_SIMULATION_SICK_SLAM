@@ -39,33 +39,42 @@ def main():
 
     sim_app = SimulationApp({"headless": args.headless})
 
+    import tempfile
     import omni.kit.commands
     from pxr import UsdGeom, UsdPhysics
+
+    urdf_src = Path(args.urdf).resolve()
+    pkg_dir = urdf_src.parent.parent
+    urdf_text = urdf_src.read_text()
+    # Resolve package://hexapod_spider_description/ to local disk so zero ROS env is needed!
+    resolved_text = urdf_text.replace("package://hexapod_spider_description/", f"{pkg_dir}/")
+    tmp_urdf = Path(tempfile.gettempdir()) / "hexapod_rev3_resolved.urdf"
+    tmp_urdf.write_text(resolved_text)
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Create URDF import config (compatible across Isaac Sim 4.x & 5.x+)
+    status, import_cfg = omni.kit.commands.execute("URDFCreateImportConfig")
+    import_cfg.merge_fixed_joints = False
+    import_cfg.fix_base = bool(args.fix_base)
+    import_cfg.make_default_prim = True
+    import_cfg.self_collision = False
+    import_cfg.create_physics_scene = True
+    import_cfg.import_inertia_tensor = True
+    import_cfg.default_drive_strength = 25.0
+    import_cfg.default_position_drive_damping = 1.2
+    import_cfg.distance_scale = 1.0
+    import_cfg.convex_decomp = False
     try:
-        status, import_cfg = omni.kit.commands.execute("URDFCreateImportConfig")
-        import_cfg.merge_fixed_joints = False
-        import_cfg.fix_base = bool(args.fix_base)
-        import_cfg.make_default_prim = True
-        import_cfg.self_collision = False
-        import_cfg.create_physics_scene = True
-        import_cfg.import_inertia_tensor = True
-        import_cfg.default_drive_type = 1  # Position drive
-        import_cfg.default_drive_strength = 25.0
-        import_cfg.default_position_drive_damping = 1.2
-        import_cfg.distance_scale = 1.0
-        import_cfg.convex_decomp = False
-    except Exception as e:
-        print(f"[convert_urdf_to_usd] Warning configuring URDF importer: {e}", file=sys.stderr)
-        import_cfg = None
+        from isaacsim.asset.importer.urdf import _urdf
+        import_cfg.default_drive_type = _urdf.UrdfJointTargetType.JOINT_DRIVE_POSITION
+    except Exception:
+        pass  # Keep importer's default position drive enum
 
     ok, prim_path = omni.kit.commands.execute(
         "URDFParseAndImportFile",
-        urdf_path=str(args.urdf),
+        urdf_path=str(tmp_urdf),
         import_config=import_cfg,
         dest_path=str(out_path),
     )

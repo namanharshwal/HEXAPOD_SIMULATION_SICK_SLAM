@@ -23,9 +23,7 @@ __pycache__/
 mujoco_rl/assets/*.xml
 mujoco_rl/models/
 mujoco_rl/logs/
-isaac_sim/assets/*.usd
-isaac_sim/assets/*.usda
-isaac_sim/assets/*.usdc
+isaac_sim/assets/
 ros2_ws/src/hexapod_ros2_description/meshes/
 ros2_ws/src/hexapod_ros2_description/urdf/hexapod_spider_description.urdf
 
