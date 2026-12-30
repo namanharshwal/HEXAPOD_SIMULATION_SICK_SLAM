@@ -107,21 +107,23 @@
   <em>Exact <code>0.00 m</code> alignment between the saved 2D occupancy map (<code>lab_505_marik_center.pgm</code>) and decoded 3D OctoMap point cloud (<code>lab_505_marik_center.bt</code>, <code>122,849</code> occupied voxels, <code>78.3%</code> within <code>±10 cm</code>) with the collision-free 4-waypoint A* mission loop.</em>
 </p>
 
-### 5. Isaac Sim 4.5 Multi-Environment Autonomous Mapping & Navigation Benchmarks (3 Official Worlds)
+### 5. Isaac Sim 4.5 Multi-Environment Autonomous Mapping & Navigation Benchmarks (4 Diverse Worlds)
 
-Using one unified runner ([`run_multi_env_autonomy.py`](isaac_sim/hexapod_isaac_factory/hexapod_isaac_factory/run_multi_env_autonomy.py) / `bash isaac_sim/hexapod_isaac_factory/launch_multi_env.sh --env <name>`), the **18-DOF Hexapod REV 3.0** autonomously boots from its realistic charging dock, maps each world (`SICK multiScan136` → live 3D point cloud + 2D grid), plans inflated **A\* routes** directly on its own map, performs gestures, and docks back flush on all `11` spikes:
+Using unified launchers ([`run_army_forest_autonomy.py`](isaac_sim/hexapod_isaac_factory/hexapod_isaac_factory/run_army_forest_autonomy.py) & [`run_multi_env_autonomy.py`](isaac_sim/hexapod_isaac_factory/hexapod_isaac_factory/run_multi_env_autonomy.py)), the **18-DOF Hexapod REV 3.0** autonomously boots from its realistic charging dock/outpost, maps each world (`SICK multiScan136` → live 3D point cloud + 2D grid), plans inflated **A\* routes** directly on its own map, performs gestures, and docks back flush on all `11` spikes:
 
 | Environment (Official NVIDIA USD) | Autoplaying Live GIF (Click for Full 3-Panel MP4) | Final 2D Map + 3D Cloud + A\* Overlay | Stats |
 | :--- | :---: | :---: | :--- |
+| **Army Forest Grassy Terrain**<br/>`Douglas_Fir`, `Hemlock`, `Beech`, `Boxwood` + `4,600` grass blades | [![Army Forest Grassy Terrain Recon GIF](videos/gifs/11_isaacsim_army_forest_recon.gif)](videos/11_isaacsim_army_forest_recon.mp4) | <img src="assets/army_forest_map_overlay.png" width="240" alt="Army Forest Map Overlay"/> | **`8,655`** voxels · **`81.0%`** mapped · `51.6 s` (`15.5 MB`) — rolling `36×36 m` meadow, IMU slope-following gait, slope-aware 2D map, solar outpost, sandbags, crates & rocks |
 | **Industrial Forklift Warehouse**<br/>`warehouse_with_forklifts.usd` | [![Forklift Warehouse Autonomy GIF](videos/gifs/08_isaacsim_forklift_warehouse.gif)](videos/08_isaacsim_forklift_warehouse.mp4) | <img src="assets/forklift_warehouse_map_overlay.png" width="240" alt="Forklift Warehouse Map Overlay"/> | **`7,538`** voxels · **`78.9%`** mapped · `59.4 s` (`9.1 MB`) — sharply resolves pallet racks & both parked forklifts w/ forks |
 | **Corporate Office**<br/>`office.usd` | [![Corporate Office Autonomy GIF](videos/gifs/09_isaacsim_office.gif)](videos/09_isaacsim_office.mp4) | <img src="assets/office_map_overlay.png" width="240" alt="Corporate Office Map Overlay"/> | **`19,536`** voxels · **`82.3%`** mapped · `51.6 s` (`9.5 MB`) — sunlit marble lobby, curved conference pod & indoor plants |
 | **Hospital Atrium & Ward**<br/>`hospital.usd` | [![Hospital Autonomy GIF](videos/gifs/10_isaacsim_hospital.gif)](videos/10_isaacsim_hospital.mp4) | <img src="assets/hospital_map_overlay.png" width="240" alt="Hospital Map Overlay"/> | **`18,512`** voxels · **`73.6%`** mapped · `61.0 s` (`19 MB`) — atrium windows, waiting area, north ward rooms & east staircase |
 
-### 6. Complete Live GIF & HD Video Gallery (4K Film · 6 Isaac Sim Worlds · Gazebo · RViz · MuJoCo)
+### 6. Complete Live GIF & HD Video Gallery (4K Film · 7 Isaac Sim Worlds · Gazebo · RViz · MuJoCo)
 
 | Simulator / Demo | Animated GIF Preview (Click for Full HD / 4K MP4) | GIF / MP4 Size | What It Shows |
 | :--- | :---: | :---: | :--- |
 | **4K UHD Launch Film** — Full 3D & Real Hardware | [![ETHICAL ROBOTICS 4K Launch Film GIF](videos/gifs/00_ethical_robotics_hexapod_ad.gif)](videos/00_ethical_robotics_hexapod_ad_full.mp4) | `5.3 MB` / `50.6 MB` | `3840×2160` @ `30 fps` + stereo soundtrack: 3D URDF hero landing, MuJoCo, Gazebo+RViz, Isaac Sim & 3 real robot videos |
+| **Isaac Sim 4.5** — Army Forest Grassy Terrain | [![Army Forest Recon GIF](videos/gifs/11_isaacsim_army_forest_recon.gif)](videos/11_isaacsim_army_forest_recon.mp4) | `4.3 MB` / `15.5 MB` | Undulating forest hills, real NVIDIA trees/shrubs, `4,600` grass blades, sandbags, IMU slope-following & slope-aware SLAM (`8,655` voxels, `81.0%`) |
 | **Isaac Sim 4.5** — Forklift Warehouse (Full Mission) | [![Forklift Warehouse GIF](videos/gifs/08_isaacsim_forklift_warehouse.gif)](videos/08_isaacsim_forklift_warehouse.mp4) | `3.8 MB` / `9.1 MB` | `warehouse_with_forklifts.usd`: `7,538` voxels, `78.9%` map & A* loop around both forklifts |
 | **Isaac Sim 4.5** — Corporate Office (Full Mission) | [![Corporate Office GIF](videos/gifs/09_isaacsim_office.gif)](videos/09_isaacsim_office.mp4) | `5.4 MB` / `9.5 MB` | `office.usd`: `19,536` voxels, `82.3%` map & A* loop around central conference pod |
 | **Isaac Sim 4.5** — Hospital Atrium & Ward (Full Mission) | [![Hospital GIF](videos/gifs/10_isaacsim_hospital.gif)](videos/10_isaacsim_hospital.mp4) | `5.5 MB` / `19 MB` | `hospital.usd`: `18,512` voxels, `73.6%` map, ward patrol w/ work-light & staircase mapping |
