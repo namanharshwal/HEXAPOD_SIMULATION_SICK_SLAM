@@ -1,4 +1,6 @@
 function robot = load_hexapod_urdf(show_poses)
+% SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+% SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 %LOAD_HEXAPOD_URDF Import the 18-DOF Hexapod REV 3.0 URDF into Robotics System Toolbox.
 %   Rewrites package://hexapod_spider_description/meshes URIs to absolute paths in a
 %   temporary URDF so MATLAB loads all 69 STL meshes cleanly with ZERO ROS dependency!

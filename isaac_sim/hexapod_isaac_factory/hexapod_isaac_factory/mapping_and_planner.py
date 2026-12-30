@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Live 3D Voxel Point Cloud Accumulator, 2D Occupancy Grid Mapper, Inflated A* Planner,
 and ROS-Compatible Map (.pgm/.yaml) + Color Point Cloud (.ply) Exporter.

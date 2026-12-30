@@ -1,4 +1,6 @@
 function [map_img, resolution, origin, pts_xyz] = load_maps_and_astar_demo(map_name)
+% SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+% SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 %LOAD_MAPS_AND_ASTAR_DEMO Load saved Hexapod 2D PGM/YAML map & 3D PLY cloud in MATLAB.
 %   Works in BASE MATLAB (no toolboxes required!). If Navigation Toolbox is
 %   installed, also creates a binaryOccupancyMap and plots a sample A* route

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launch EXTREME Hardcore Army Forest Off-Road Proving Ground live in NVIDIA Isaac Sim 4.5!
 set -e
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"

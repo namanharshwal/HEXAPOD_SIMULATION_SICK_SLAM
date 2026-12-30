@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <robot name="hexapod_spider_description">
   <material name="cad_black_rubber_ball">
     <color rgba="0.090 0.095 0.105 1.000"/>

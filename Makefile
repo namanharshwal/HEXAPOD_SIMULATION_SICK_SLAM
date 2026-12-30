@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # One-word command center for HEXAPOD_SIMULATION_SICK_SLAM (Linux / WSL2 / macOS)
 .PHONY: help check setup setup-deps test rviz gazebo slam mujoco mujoco-seated mujoco-rl rl-eval \
         isaac warehouse army-forest army-extreme factory matlab \

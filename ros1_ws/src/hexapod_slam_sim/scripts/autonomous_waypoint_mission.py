@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Autonomous A* Waypoint Navigation + Real-Robot-Data Gesture Mission Node (ROS 1).
 

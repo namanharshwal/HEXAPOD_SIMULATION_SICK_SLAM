@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Procedural 3D Industrial Robotics Factory USD World Builder for NVIDIA Isaac Sim 4.5+.
 Zero Nucleus/internet dependency — loads instantly on RTX 4050 (6 GB VRAM) with rich

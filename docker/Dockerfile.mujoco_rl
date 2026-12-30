@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Cross-Platform MuJoCo Physics + Reinforcement Learning Container (Python 3.11)
 FROM python:3.11-slim
 ENV DEBIAN_FRONTEND=noninteractive

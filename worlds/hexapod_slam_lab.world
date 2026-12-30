@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <sdf version="1.6">
   <world name="hexapod_slam_lab">
     <physics type="ode">

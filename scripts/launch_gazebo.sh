@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Auto-launches Gazebo Classic (ROS 1) or Modern Gazebo (ROS 2) cleanly with conflict isolation!
 # Usage: bash scripts/launch_gazebo.sh [auto|ros1|ros2] [extra args...]
 set -e

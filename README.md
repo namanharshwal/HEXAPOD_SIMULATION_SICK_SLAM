@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <p align="center">
   <img src="assets/logo_hexapod_hero.png" alt="HEXAPOD_SIMULATION_SICK_SLAM — 18-DOF REV 3.0 URDF Hero Logo" width="100%" />
 </p>
@@ -13,7 +15,7 @@
   <img src="https://img.shields.io/badge/Ubuntu-18.04%20|%2020.04%20|%2022.04%20|%2024.04%20|%2026.04%20|%202027-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu 18.04 to 2027"/>
   <img src="https://img.shields.io/badge/ROS-Melodic%20|%20Noetic%20|%20Humble%20|%20Jazzy%20|%20Kilted%20|%20Lyrical%20|%20Rolling-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 1 & ROS 2"/>
   <img src="https://img.shields.io/badge/Simulators-RViz%20|%20Gazebo%20|%20MuJoCo%20|%20Isaac%20Sim%20|%20MATLAB-0984e3?style=for-the-badge" alt="Simulators"/>
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"/>
+  <img src="https://img.shields.io/badge/Copyright-All%20Rights%20Reserved%20%C2%A9%202026%20Naman%20Harshwal-d63031?style=for-the-badge" alt="All Rights Reserved © 2026 Naman Harshwal"/>
 </p>
 
 > **Educational & Simulation-Only Notice:** This repository contains **purely simulation code, CAD robot descriptions, physics environments, reinforcement learning curricula, and educational course material**. No real-hardware serial drivers, deployment bundles, research manuscripts, patents, or proprietary articles are included. Everything runs safely inside **RViz/RViz2, Gazebo, MuJoCo, and NVIDIA Isaac Sim** with zero physical hardware required.
@@ -165,7 +167,7 @@ Using unified launchers ([`run_army_extreme_autonomy.py`](isaac_sim/hexapod_isaa
 - [Module 12 — NVIDIA Isaac Sim (4.x / 5.x / 2026) & Isaac Lab Parallel GPU RL](#module-12--nvidia-isaac-sim-4x--5x--2026--isaac-lab-parallel-gpu-rl)
 - [Module 13 — Hands-On Course Labs & Curriculum Exercises](#module-13--hands-on-course-labs--curriculum-exercises)
 - [Module 14 — Troubleshooting & Frequently Asked Questions](#module-14--troubleshooting--frequently-asked-questions)
-- [License & Educational Disclaimer](#license--educational-disclaimer)
+- [License, Copyright, Security & Educational Disclaimer](#license-copyright-security--educational-disclaimer)
 
 ---
 
@@ -701,6 +703,13 @@ For massively parallel GPU RL (`1,024–4,096` robots simultaneously), import `b
 
 ---
 
-## License & Educational Disclaimer
+## License, Copyright, Security & Educational Disclaimer
 
-Released under the **[MIT License](LICENSE)** strictly for **educational, academic, and simulation learning purposes**. All robot models, parameters, sensors, and controllers in this repository are configured for virtual experimentation inside RViz/RViz2, Gazebo, MuJoCo, and NVIDIA Isaac Sim.
+**Copyright (c) 2026 Naman Harshwal (ETHICAL ROBOTICS). All Rights Reserved.**
+
+All original source code, scripts, URDF/Xacro/MJCF descriptions, CAD-derived meshes, maps, point clouds, pretrained RL weights, documentation, images, GIFs, audio tracks, and video recordings in this repository are protected under **[All Rights Reserved (`LICENSE`)](LICENSE)**. Unauthorized copying, modification, redistribution, or commercial use without prior written permission is strictly prohibited.
+
+- **Ownership & Third-Party Attribution:** [`NOTICE`](NOTICE) · [`AUTHORS`](AUTHORS) · [`CITATION.cff`](CITATION.cff)
+- **Security, Reporting & Integrity Manifest:** [`SECURITY.md`](SECURITY.md) · [`CHECKSUMS.sha256`](CHECKSUMS.sha256) (`sha256sum -c CHECKSUMS.sha256 --quiet`) · [`.github/CODEOWNERS`](.github/CODEOWNERS)
+- **Dotfile Metadata:** `.copyright` and `.license` present at root and across content folders; SPDX headers embedded across original source/config files.
+- **Educational & Simulation-Only Notice:** All robot models, parameters, sensors, and controllers are configured strictly for virtual experimentation inside RViz/RViz2, Gazebo, MuJoCo, NVIDIA Isaac Sim, and MATLAB. Third-party platforms and remote assets remain under their respective owners' licenses.

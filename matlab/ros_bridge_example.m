@@ -1,3 +1,5 @@
+% SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+% SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 %% ROS_BRIDGE_EXAMPLE Connect MATLAB ROS Toolbox to Hexapod Simulation (ROS 1 & ROS 2)
 % Requires: ROS Toolbox (MATLAB R2021a-R2026b+).
 % Run in a clean shell prepared by:

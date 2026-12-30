@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Realistic Simulator for the Robot's Proprietary I2C Encoder Feedback Chain:
   TCA9548A I2C Mux (0x70, channels 0,1,2,5,6,7)

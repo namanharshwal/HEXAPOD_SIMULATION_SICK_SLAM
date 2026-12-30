@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Automated repository integrity, portability, asset, and REV 3.0 kinematics parity tests.
 Runs with stdlib unittest (plus optional numpy/pyyaml checks when installed):

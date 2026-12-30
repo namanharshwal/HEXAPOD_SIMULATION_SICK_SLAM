@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Drop-in Bob-Free Smooth Pentapod Wave + Closed-Loop IMU Body Stabilizer
 for the Spider Robot 18-DOF Hexapod REV 3.0 (Jetson Eagle 101, Ubuntu 18.04 / ROS Melodic).

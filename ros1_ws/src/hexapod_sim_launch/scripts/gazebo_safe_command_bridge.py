@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Connects /phantomx/safe_joint_states (output of motor_safety_governor.py)
 to Gazebo /hexapod/<rev3_joint>_controller/command with the verified REV 3.0

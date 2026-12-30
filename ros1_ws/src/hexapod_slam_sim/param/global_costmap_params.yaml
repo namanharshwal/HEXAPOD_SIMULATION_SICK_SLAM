@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 global_costmap:
   global_frame: map
   robot_base_frame: base_link

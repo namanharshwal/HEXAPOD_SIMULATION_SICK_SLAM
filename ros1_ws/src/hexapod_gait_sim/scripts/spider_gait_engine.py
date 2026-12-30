@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Spider Gait Engine - FINAL RESTORATION OF AUG 25 TRUE CARTESIAN IK
 This is the mathematically perfect Wave Gait + 3D Cartesian IK Engine from August 25,

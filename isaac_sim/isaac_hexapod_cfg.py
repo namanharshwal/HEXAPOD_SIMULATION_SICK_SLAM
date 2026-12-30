@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 NVIDIA Isaac Lab Articulation & Parallel GPU RL Environment Configuration
 for HEXAPOD_SIMULATION_SICK_SLAM (18-DOF REV 3.0 Hexapod).

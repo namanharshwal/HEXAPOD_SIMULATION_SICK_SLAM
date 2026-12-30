@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <!-- Modern Gazebo (Fortress / Harmonic / Jetty) + ros2_control Wrapper for 18-DOF Hexapod -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hexapod_spider_description">
   <xacro:include filename="$(find hexapod_ros2_description)/urdf/hexapod_spider_description.urdf"/>

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Shares the single source-of-truth URDF & 69 STL meshes from ros1_ws into ros2_ws
 # (rewrites package://hexapod_spider_description -> package://hexapod_ros2_description).
 set -e

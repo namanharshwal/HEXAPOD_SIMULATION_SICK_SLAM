@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Zero-Dependency Real Map & 3D OctoMap PointCloud2 Publisher (ROS 1).
 Loads saved real-world .pgm/.yaml maps and .bt OctoMap binary trees directly!

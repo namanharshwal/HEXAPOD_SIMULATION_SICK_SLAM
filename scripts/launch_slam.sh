@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launches Gazebo Indoor SLAM Arena + Simulated SICK LiDAR + SLAM Toolbox + RViz/RViz2 cleanly!
 # Usage: bash scripts/launch_slam.sh [auto|ros1|ros2] [extra args...]
 set -e

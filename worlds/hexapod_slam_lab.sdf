@@ -1,4 +1,6 @@
 <?xml version="1.0" ?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <!-- Modern Gazebo (Fortress / Harmonic / Jetty) Educational SLAM Arena -->
 <sdf version="1.8">
   <world name="hexapod_slam_lab">

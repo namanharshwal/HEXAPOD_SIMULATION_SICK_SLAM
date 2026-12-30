@@ -1,0 +1,27 @@
+HEXAPOD_SIMULATION_SICK_SLAM — Legal & Attribution Notice
+==========================================================
+
+Copyright (c) 2026 Naman Harshwal (ETHICAL ROBOTICS). All Rights Reserved.
+Owner: Naman Harshwal
+GitHub: https://github.com/namanharshwal
+Email: namanharshwal@users.noreply.github.com
+SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
+
+Original Work Owned by Naman Harshwal (ETHICAL ROBOTICS):
+  - All original Python, CMake, Bash, MATLAB, YAML, XML, Launch, and Docker files
+  - REV 3.0 URDF/Xacro descriptions, CAD-derived STL meshes, and MJCF generator
+  - Saved occupancy maps (.pgm/.yaml), 3D point clouds (.ply/.bt), and worlds
+  - Pretrained PPO policy weights (mujoco_rl/pretrained/)
+  - Course curriculum (course/), guides (docs/), README, videos, GIFs, and renders
+
+Third-Party Notice (Not Claimed Under This Copyright):
+  - Ubuntu Linux (Canonical Ltd.)
+  - ROS 1 / ROS 2 (Open Robotics / OSRF)
+  - Gazebo / ros_gz (Open Robotics / Intrinsic)
+  - MuJoCo (Google DeepMind) — Apache-2.0
+  - Gymnasium, PyTorch, Stable-Baselines3, NumPy, SciPy, OpenCV
+  - NVIDIA Isaac Sim & remote Omniverse USD sample environments (NVIDIA Corp.)
+  - MATLAB & Simulink (The MathWorks, Inc.)
+  - SICK multiScan / sensor naming references (SICK AG — trademarks of their owners)
+
+All trademarks and third-party names belong to their respective owners.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launch Hexapod REV 3.0 Autonomous Mapping -> A* Waypoint Navigation in official
 # NVIDIA Isaac Sim 4.5 environments: hospital | office | warehouse_forklifts
 set -e

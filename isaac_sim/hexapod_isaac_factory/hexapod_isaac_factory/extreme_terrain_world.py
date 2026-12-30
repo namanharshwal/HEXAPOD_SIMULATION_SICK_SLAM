@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Extreme Hardcore Army Forest Off-Road Proving Ground for NVIDIA Isaac Sim 4.5.
 Features dramatic, steep, multi-obstacle terrain engineered to push the 18-DOF REV 3.0

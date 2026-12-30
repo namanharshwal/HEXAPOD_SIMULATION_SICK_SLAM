@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Record the 3-panel Autonomous Mapping + Live 3D Point Cloud + 2D Map Formation showcase
 # inside NVIDIA Isaac Sim's REAL Digital Twin Warehouse (small_warehouse_digital_twin.usd).
 set -e

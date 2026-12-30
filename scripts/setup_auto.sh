@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Universal Auto-Setup: detects Ubuntu 18.04 / 20.04 / 22.04 / 24.04 / 26.04 / 26.10 / 27.x
 # and configures the matching ROS 1 / ROS 2 workspace + isolated MuJoCo RL venv cleanly.
 #

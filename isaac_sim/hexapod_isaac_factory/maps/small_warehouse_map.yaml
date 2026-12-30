@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 image: small_warehouse_map.pgm
 resolution: 0.060
 origin: [-6.400, -7.000, 0.0]

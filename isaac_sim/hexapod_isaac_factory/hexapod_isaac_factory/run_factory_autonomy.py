@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 NVIDIA Isaac Sim 4.5+ Live 3D Factory Autonomous Mapping & Navigation Orchestrator.
 

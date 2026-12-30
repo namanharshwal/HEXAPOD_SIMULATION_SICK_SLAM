@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # OmniGraph ROS 2 Bridge Topic Mapping (Isaac Sim <-> ROS 2 Humble / Jazzy / Kilted / Rolling)
 ros2_bridge:
   clock:

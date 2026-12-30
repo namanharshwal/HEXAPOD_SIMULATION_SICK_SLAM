@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Auto-detects NVIDIA Isaac Sim (4.2, 4.5, 5.x, 2026) and launches HEXAPOD_SIMULATION_SICK_SLAM!
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"

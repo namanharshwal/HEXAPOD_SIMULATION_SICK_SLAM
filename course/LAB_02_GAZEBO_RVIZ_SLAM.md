@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 # Lab 02 — Gazebo Physics, Simulated SICK LiDAR & Indoor SLAM
 
 ## Objectives

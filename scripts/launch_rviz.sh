@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Auto-launches RViz (ROS 1) or RViz2 (ROS 2) cleanly with conflict isolation!
 # Usage: bash scripts/launch_rviz.sh [auto|ros1|ros2] [extra roslaunch/ros2 args...]
 set -e

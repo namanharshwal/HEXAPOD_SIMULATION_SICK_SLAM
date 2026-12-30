@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Pure-Python OctoMap Binary Tree (.bt) Decoder (zero external C++ deps!).
 Decodes exact occupied voxel centers (x, y, z) from any standard OcTree .bt file.

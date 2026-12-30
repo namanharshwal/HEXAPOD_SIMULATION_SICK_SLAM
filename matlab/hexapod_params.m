@@ -1,4 +1,6 @@
 function p = hexapod_params()
+% SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+% SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 %HEXAPOD_PARAMS Single source of truth for the 18-DOF Hexapod REV 3.0 in MATLAB.
 %   Matches mujoco_rl/hardware_params.py and mujoco_rl/sit_stand_controller.py
 %   verbatim so kinematics, URDF, MuJoCo, Gazebo, Isaac Sim, and MATLAB agree.

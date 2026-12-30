@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Conflict-Free Environment Switcher & Sanitizer for HEXAPOD_SIMULATION_SICK_SLAM
 # MUST be sourced (not executed):
 #   source scripts/env_isolate.sh clean

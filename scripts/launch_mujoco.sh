@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launches MuJoCo 3D Interactive Simulation (builds MJCF automatically if missing!)
 # Modes: showcase (default) | seated | sit_stand | train | eval
 set -e

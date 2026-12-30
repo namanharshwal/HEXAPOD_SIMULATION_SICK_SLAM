@@ -1,4 +1,6 @@
 function results = hexapod_kinematics_demo(animate)
+% SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+% SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 %HEXAPOD_KINEMATICS_DEMO Pure-MATLAB Z-axis perpendicular-tibia IK & torque demo.
 %   Works in base MATLAB (R2021a-R2026b+) with NO extra toolboxes required!
 %   Computes the exact REV 3.0 quintic minimum-jerk sit-to-stand trajectory,

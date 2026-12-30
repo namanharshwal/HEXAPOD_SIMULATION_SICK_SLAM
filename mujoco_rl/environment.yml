@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Isolated Conda/Mamba environment for MuJoCo physics & PPO RL (no ROS required!)
 # Works on Linux x86_64/ARM64, WSL2, and macOS (Intel & Apple Silicon).
 # Usage:

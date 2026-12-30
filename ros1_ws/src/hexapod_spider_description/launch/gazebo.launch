@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <launch>
   <arg name="paused" default="false"/>
   <arg name="use_sim_time" default="true"/>

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Live Interactive MuJoCo Viewer: ALL 12 Cute SEATED-ONLY Gestures on the 7 Base Spikes!
 Robot stays 100% seated flush at 81.9 mm (0.00° tilt on 11/12 gestures, 0.89° max!)

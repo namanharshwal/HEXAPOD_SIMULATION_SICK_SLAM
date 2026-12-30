@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "HEXAPOD_SIMULATION_SICK_SLAM — 18-DOF REV 3.0 Simulation Suite"
+message: "This work is All Rights Reserved by Naman Harshwal (ETHICAL ROBOTICS). Please cite as below and request written permission before reuse."
+type: software
+authors:
+  - family-names: Harshwal
+    given-names: Naman
+    email: namanharshwal@users.noreply.github.com
+    affiliation: "ETHICAL ROBOTICS"
+repository-code: "https://github.com/namanharshwal/HEXAPOD_SIMULATION_SICK_SLAM"
+license: "LicenseRef-Proprietary-All-Rights-Reserved"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - hexapod
+  - robotics
+  - simulation
+  - ros
+  - ros2
+  - gazebo
+  - mujoco
+  - isaac-sim
+  - matlab
+  - slam

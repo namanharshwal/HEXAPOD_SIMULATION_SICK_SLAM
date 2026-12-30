@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Army Forest Grassy-Terrain Autonomous Mapping, 3D Point Cloud Formation & A* Recon
 Navigation inside NVIDIA Isaac Sim 4.5 (18-DOF Hexapod REV 3.0 — Real Hardware Specs!).

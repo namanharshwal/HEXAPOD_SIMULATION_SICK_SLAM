@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Isolated MuJoCo Physics & RL virtual environment installer (works on Ubuntu 18.04-27.x & Linux/macOS)
 set -e
 # Prevent active ROS / Conda Python packages from leaking into the venv build

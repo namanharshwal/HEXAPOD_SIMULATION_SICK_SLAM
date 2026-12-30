@@ -1,9 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 [project]
 name = "hexapod-simulation-sick-slam"
 version = "1.0.0"
 description = "Educational 18-DOF REV 3.0 Hexapod simulation suite across RViz/RViz2, Gazebo, MuJoCo RL, NVIDIA Isaac Sim, and MATLAB."
 readme = "README.md"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
+authors = [{ name = "Naman Harshwal (ETHICAL ROBOTICS)", email = "namanharshwal@users.noreply.github.com" }]
 requires-python = ">=3.10"
 
 [tool.pytest.ini_options]

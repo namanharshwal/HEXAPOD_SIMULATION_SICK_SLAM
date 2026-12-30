@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Live Interactive MuJoCo 3D Showcase:
   1. START SEATED 100% FLUSH on all 7 base landing spikes (Z=81.9 mm, 270° tibia vertical, legs stopped)

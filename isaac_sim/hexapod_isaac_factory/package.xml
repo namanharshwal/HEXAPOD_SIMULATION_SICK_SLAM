@@ -1,10 +1,13 @@
 <?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <package format="3">
   <name>hexapod_isaac_factory</name>
   <version>1.0.0</version>
   <description>Standalone NVIDIA Isaac Sim 3D Factory autonomous mapping (SICK multiScan136 3D LiDAR), live point cloud formation, A* navigation, docking &amp; real-robot-data gestures package.</description>
-  <maintainer email="maintainer@example.com">Hexapod Sim Course</maintainer>
-  <license>MIT</license>
+  <maintainer email="namanharshwal@users.noreply.github.com">Naman Harshwal (ETHICAL ROBOTICS)</maintainer>
+  <author email="namanharshwal@users.noreply.github.com">Naman Harshwal</author>
+  <license>All Rights Reserved</license>
   <buildtool_depend>ament_python</buildtool_depend>
   <exec_depend>python3-numpy</exec_depend>
   <export>

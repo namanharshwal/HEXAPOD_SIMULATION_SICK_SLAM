@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Ubuntu 22.04 Jammy + ROS 2 Humble + Gazebo Fortress (ros_gz) + RViz2 + SLAM Toolbox
 FROM osrf/ros:humble-desktop-full
 ENV DEBIAN_FRONTEND=noninteractive

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Exact Z-Axis Sit / Stand Controller with Perpendicular Tibia Foot Geometry (REV 3.0).
 

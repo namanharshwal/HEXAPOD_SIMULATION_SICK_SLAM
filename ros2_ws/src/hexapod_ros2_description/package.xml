@@ -1,11 +1,14 @@
 <?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>hexapod_ros2_description</name>
   <version>1.0.0</version>
   <description>ROS 2 (Humble / Jazzy / Kilted / Lyrical / Rolling) URDF, Modern Gazebo (ros_gz), RViz2 &amp; SICK SLAM simulation package for HEXAPOD_SIMULATION_SICK_SLAM.</description>
-  <maintainer email="maintainer@example.com">Hexapod Sim Course</maintainer>
-  <license>MIT</license>
+  <maintainer email="namanharshwal@users.noreply.github.com">Naman Harshwal (ETHICAL ROBOTICS)</maintainer>
+  <author email="namanharshwal@users.noreply.github.com">Naman Harshwal</author>
+  <license>All Rights Reserved</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>joint_state_publisher</exec_depend>

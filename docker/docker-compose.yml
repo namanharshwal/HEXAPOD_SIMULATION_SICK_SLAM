@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # One-command containers for EVERY Ubuntu (18.04-27.x) & ROS/ROS 2 generation + MuJoCo RL!
 # Zero host conflicts: works identically on Linux, Windows WSL2, and fresh Ubuntu systems.
 # Usage:

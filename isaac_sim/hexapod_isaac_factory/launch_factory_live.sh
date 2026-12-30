@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launch HEXAPOD_SIMULATION_SICK_SLAM 3D Factory Autonomous Mapping & Navigation LIVE in Isaac Sim!
 set -e
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"

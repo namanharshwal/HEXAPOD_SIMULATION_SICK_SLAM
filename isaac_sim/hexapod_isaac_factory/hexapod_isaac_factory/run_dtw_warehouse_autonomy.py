@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Realistic Autonomous Mapping, 3D Point Cloud Formation & A* Waypoint Navigation
 inside NVIDIA Isaac Sim's REAL Digital Twin Warehouse (small_warehouse_digital_twin.usd).

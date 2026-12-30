@@ -1,10 +1,13 @@
 <?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 <package format="2">
   <name>hexapod_slam_sim</name>
   <version>1.0.0</version>
   <description>Simulation-only SICK LiDAR SLAM (gmapping / slam_toolbox) &amp; navigation params for HEXAPOD_SIMULATION_SICK_SLAM.</description>
-  <maintainer email="maintainer@example.com">Hexapod Sim Course</maintainer>
-  <license>MIT</license>
+  <maintainer email="namanharshwal@users.noreply.github.com">Naman Harshwal (ETHICAL ROBOTICS)</maintainer>
+  <author email="namanharshwal@users.noreply.github.com">Naman Harshwal</author>
+  <license>All Rights Reserved</license>
   <buildtool_depend>catkin</buildtool_depend>
   <exec_depend>hexapod_sim_launch</exec_depend>
   <exec_depend>hexapod_gait_sim</exec_depend>

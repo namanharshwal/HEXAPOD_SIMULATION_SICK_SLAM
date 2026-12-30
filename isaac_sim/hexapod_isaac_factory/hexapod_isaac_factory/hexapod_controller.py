@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Real-Robot-Data 18-DOF REV 3.0 Hexapod Kinematics & Gesture Controller for Isaac Sim.
 Uses exact hardware parameters from mujoco_rl/ (SIT_FEMUR=-60.6 deg, SIT_TIBIA=+135 deg,

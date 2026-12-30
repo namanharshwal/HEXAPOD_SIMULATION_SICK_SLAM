@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Convert a real ROS occupancy grid map (.pgm + .yaml) into fast, merged
 Gazebo Classic (.world, SDF 1.6) and Modern Gazebo (.sdf, SDF 1.8) 3D arenas!

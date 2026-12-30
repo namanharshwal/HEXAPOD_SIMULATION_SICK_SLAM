@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 ROS 2 (Humble / Jazzy / Kilted / Lyrical / Rolling) Bob-Free Smooth Pentapod Wave
 + Closed-Loop IMU Active Body Leveling Node (Simulation Only).

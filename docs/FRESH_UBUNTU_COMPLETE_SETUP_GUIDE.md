@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 # Fresh Ubuntu to Running Hexapod Simulation - Complete Zero-to-Hero Setup Guide
 
 This guide takes you from a **brand-new PC or freshly installed Ubuntu system** (18.04 through 26.04 LTS / 2027) all the way to running **RViz/RViz2, Gazebo Classic / Modern Gazebo, SICK LiDAR SLAM, MuJoCo RL, NVIDIA Isaac Sim, and MATLAB/Simulink** - with **zero version conflicts** alongside any other projects on your machine.

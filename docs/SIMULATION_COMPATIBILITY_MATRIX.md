@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 # Simulation Compatibility Matrix (Ubuntu 18.04 - 27.x / ROS 1 & ROS 2 through 2027)
 
 > **Honest Status Summary (December 2026):**

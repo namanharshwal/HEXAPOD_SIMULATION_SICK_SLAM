@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Record Crisp HD (1280x720 @ 25 FPS) MuJoCo Videos WITH Full Live Real-Robot Parameter HUD!
 

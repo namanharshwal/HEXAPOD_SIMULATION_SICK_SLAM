@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 JointState & Gazebo Controller Bridge between legacy phantomx joint names
 (j_c1_*, j_thigh_*, j_tibia_*) and hexapod_spider_description REV 3.0 names

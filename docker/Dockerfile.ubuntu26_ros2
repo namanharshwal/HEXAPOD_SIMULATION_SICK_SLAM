@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Ubuntu 26.04 Resolute + ROS 2 (Lyrical Luth LTS default | Kilted | Rolling | 2027 Makoa)
 # Override ROS_DISTRO build-arg as needed:
 #   docker build --build-arg ROS_DISTRO=lyrical -f docker/Dockerfile.ubuntu26_ros2 .

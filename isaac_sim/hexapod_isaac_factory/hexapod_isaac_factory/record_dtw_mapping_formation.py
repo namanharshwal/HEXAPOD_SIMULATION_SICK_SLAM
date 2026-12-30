@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Dedicated 3-Panel Broadcast Recorder for NVIDIA Isaac Sim 4.5 Autonomous Mapping:
   LEFT       (760x712): Live photorealistic small_warehouse_digital_twin.usd viewport

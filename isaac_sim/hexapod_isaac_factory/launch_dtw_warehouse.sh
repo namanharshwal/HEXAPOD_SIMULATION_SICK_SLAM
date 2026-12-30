@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Launch REAL NVIDIA Digital Twin Warehouse (small_warehouse_digital_twin.usd)
 # with realistic Charging Dock, halo-free stride-matched 18-DOF Hexapod walking,
 # live SICK multiScan136 3D mapping & autonomous A* waypoint navigation!

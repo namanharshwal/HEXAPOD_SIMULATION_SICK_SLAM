@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Safe Isolated Conda/Mamba RoboStack ROS 1 Noetic Setup for Ubuntu 22.04 / 24.04 / 26.04
 # Never touches host ROS 2 Humble / Jazzy / Kilted / Rolling!
 set -e

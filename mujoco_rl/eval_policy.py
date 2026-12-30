@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Evaluate Trained RL Policy (or Zero-Residual Delta-IK Baseline) Across ALL Hexapod Movements.
 Prints tracking metrics, stability, tilt, stance legs, and electro-thermal Joule heating.

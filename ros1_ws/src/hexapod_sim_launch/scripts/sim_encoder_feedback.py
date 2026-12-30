@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # Simulated ADS1115 + TCA9548A 16-bit I2C Encoder Feedback Node for Gazebo Simulation.
 # Mirrors /hexapod/joint_states (REV 3.0) through the EXACT calibration endpoints
 # from servo_feedback_reader.py (16-bit 125 uV/LSB, 20 Hz poll, 180 deg lr/rr femurs)

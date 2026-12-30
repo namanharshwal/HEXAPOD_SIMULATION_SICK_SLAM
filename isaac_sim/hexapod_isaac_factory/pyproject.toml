@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
@@ -6,6 +8,8 @@ build-backend = "setuptools.build_meta"
 name = "hexapod-isaac-factory"
 version = "1.0.0"
 description = "Standalone NVIDIA Isaac Sim 3D Factory Autonomous Mapping, SICK MultiScan136 Point Cloud Formation & Waypoint Navigation Package for the 18-DOF REV 3.0 Hexapod."
+license = { file = "../../LICENSE" }
+authors = [{ name = "Naman Harshwal (ETHICAL ROBOTICS)", email = "namanharshwal@users.noreply.github.com" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
 

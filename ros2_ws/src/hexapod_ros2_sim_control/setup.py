@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 from setuptools import setup
 
 package_name = "hexapod_ros2_sim_control"
@@ -11,10 +13,10 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="Hexapod Sim Course",
-    maintainer_email="maintainer@example.com",
+    maintainer="Naman Harshwal (ETHICAL ROBOTICS)",
+    maintainer_email="namanharshwal@users.noreply.github.com",
     description="ROS 2 simulation gait & odometry nodes for HEXAPOD_SIMULATION_SICK_SLAM",
-    license="MIT",
+    license="All Rights Reserved",
     entry_points={
         "console_scripts": [
             "hexapod_imu_gait_node = hexapod_ros2_sim_control.hexapod_imu_gait_node:main",

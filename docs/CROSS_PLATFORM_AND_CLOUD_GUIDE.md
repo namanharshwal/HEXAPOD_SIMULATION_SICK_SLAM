@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 # Cross-Platform, WSL2, macOS, ARM64 & Headless Cloud Guide
 
 Run `HEXAPOD_SIMULATION_SICK_SLAM` everywhere — not just native Ubuntu desktops!

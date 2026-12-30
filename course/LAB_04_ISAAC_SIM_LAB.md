@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS) -->
+<!-- SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved -->
 # Lab 04 — NVIDIA Isaac Sim, RTX LiDAR & Parallel GPU RL (Isaac Lab)
 
 ## Objectives

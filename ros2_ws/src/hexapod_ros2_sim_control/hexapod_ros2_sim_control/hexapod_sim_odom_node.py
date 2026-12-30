@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """ROS 2 Simulated Kinematic Odometry Node (odom -> base_footprint TF + /odom)."""
 
 import math

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Live Interactive MuJoCo 3D Viewer Demo for the Spider Robot 18-DOF Hexapod (REV 3.0).
 

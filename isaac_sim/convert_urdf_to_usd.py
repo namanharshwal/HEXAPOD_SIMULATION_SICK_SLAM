@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 NVIDIA Isaac Sim (4.2 / 4.5 / 5.x / 2026) Automated URDF -> USD Converter
 for HEXAPOD_SIMULATION_SICK_SLAM (18-DOF REV 3.0 Hexapod).

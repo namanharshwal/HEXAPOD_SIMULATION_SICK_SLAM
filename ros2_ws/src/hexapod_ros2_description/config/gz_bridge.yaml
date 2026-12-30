@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 # ros_gz_bridge configuration (ROS 2 Humble / Jazzy / Kilted / Lyrical / Rolling <-> Gazebo Sim)
 - ros_topic_name: "/clock"
   gz_topic_name: "/clock"

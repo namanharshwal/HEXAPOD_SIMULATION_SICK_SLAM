@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naman Harshwal (ETHICAL ROBOTICS)
+# SPDX-License-Identifier: LicenseRef-Proprietary-All-Rights-Reserved
 """
 Extreme Hardcore Army Off-Road Terrain Autonomy Runner (NVIDIA Isaac Sim 4.5).
 Demonstrates REAL-WORLD 18-DOF REV 3.0 hardware limits tackling:
