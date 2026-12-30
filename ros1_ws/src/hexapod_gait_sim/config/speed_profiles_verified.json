@@ -1,0 +1,171 @@
+{
+  "profiles": [
+    {
+      "name": "ULTRA_CALM_2.8s",
+      "cycle_s": 2.8,
+      "swing_h_m": 0.048,
+      "stride_x_m": 0.04,
+      "stride_y_m": 0.02,
+      "stride_t_m": 0.036,
+      "alpha_q": 0.24,
+      "max_delta_rad": 0.024,
+      "max_accel_rad": 0.006,
+      "imu_pid": {
+        "kp": 2.8,
+        "kd": 0.12,
+        "ki": 6.0
+      },
+      "fwd_cm_s": 4.54,
+      "rot_deg_s": 8.6,
+      "str_cm_s": 2.27,
+      "worst_roll_deg": 0.49,
+      "worst_pitch_deg": 0.36,
+      "worst_dz_mm": 1.7,
+      "worst_torque_Nm": 1.47,
+      "avg_joule_W": 5.59,
+      "status": "ROCK",
+      "per_direction": {
+        "FWD": {
+          "max_roll_deg": 0.1,
+          "max_pitch_deg": 0.3,
+          "dz_mm": 0.84,
+          "spd_cm_s": 4.54,
+          "yaw_deg_s": 0.08,
+          "avg_W": 6.66
+        },
+        "BWD": {
+          "max_roll_deg": 0.49,
+          "max_pitch_deg": 0.36,
+          "dz_mm": 1.7,
+          "spd_cm_s": 4.1,
+          "yaw_deg_s": 0.4,
+          "avg_W": 7.42
+        },
+        "ROT_L": {
+          "max_roll_deg": 0.19,
+          "max_pitch_deg": 0.25,
+          "dz_mm": 1.24,
+          "spd_cm_s": 0.11,
+          "yaw_deg_s": 8.64,
+          "avg_W": 5.72
+        },
+        "ROT_R": {
+          "max_roll_deg": 0.16,
+          "max_pitch_deg": 0.31,
+          "dz_mm": 1.49,
+          "spd_cm_s": 0.12,
+          "yaw_deg_s": 8.65,
+          "avg_W": 6.35
+        },
+        "STR_L": {
+          "max_roll_deg": 0.08,
+          "max_pitch_deg": 0.2,
+          "dz_mm": 0.64,
+          "spd_cm_s": 2.27,
+          "yaw_deg_s": 0.0,
+          "avg_W": 3.51
+        },
+        "STR_R": {
+          "max_roll_deg": 0.07,
+          "max_pitch_deg": 0.16,
+          "dz_mm": 0.83,
+          "spd_cm_s": 2.24,
+          "yaw_deg_s": 0.05,
+          "avg_W": 3.9
+        }
+      },
+      "gait": "wave",
+      "swing_duty": 0.16666666666666666,
+      "imu_pid_10hz": {
+        "kp": 0.8,
+        "kd": 0.03,
+        "ki": 1.5
+      },
+      "lookahead_s": 0.1
+    },
+    {
+      "name": "SMOOTH_2.0s",
+      "cycle_s": 2.0,
+      "swing_h_m": 0.05,
+      "stride_x_m": 0.045,
+      "stride_y_m": 0.022,
+      "stride_t_m": 0.04,
+      "alpha_q": 0.28,
+      "max_delta_rad": 0.032,
+      "max_accel_rad": 0.01,
+      "imu_pid": {
+        "kp": 2.6,
+        "kd": 0.12,
+        "ki": 6.0
+      },
+      "fwd_cm_s": 7.23,
+      "rot_deg_s": 13.3,
+      "str_cm_s": 3.51,
+      "worst_roll_deg": 0.73,
+      "worst_pitch_deg": 0.57,
+      "worst_dz_mm": 2.7,
+      "worst_torque_Nm": 1.47,
+      "avg_joule_W": 6.07,
+      "status": "ROCK",
+      "per_direction": {
+        "FWD": {
+          "max_roll_deg": 0.18,
+          "max_pitch_deg": 0.46,
+          "dz_mm": 1.45,
+          "spd_cm_s": 7.23,
+          "yaw_deg_s": 0.14,
+          "avg_W": 6.45
+        },
+        "BWD": {
+          "max_roll_deg": 0.73,
+          "max_pitch_deg": 0.57,
+          "dz_mm": 2.7,
+          "spd_cm_s": 5.97,
+          "yaw_deg_s": 0.12,
+          "avg_W": 8.11
+        },
+        "ROT_L": {
+          "max_roll_deg": 0.24,
+          "max_pitch_deg": 0.34,
+          "dz_mm": 1.57,
+          "spd_cm_s": 0.11,
+          "yaw_deg_s": 13.25,
+          "avg_W": 7.0
+        },
+        "ROT_R": {
+          "max_roll_deg": 0.22,
+          "max_pitch_deg": 0.34,
+          "dz_mm": 1.7,
+          "spd_cm_s": 0.18,
+          "yaw_deg_s": 13.34,
+          "avg_W": 7.03
+        },
+        "STR_L": {
+          "max_roll_deg": 0.08,
+          "max_pitch_deg": 0.18,
+          "dz_mm": 0.93,
+          "spd_cm_s": 3.51,
+          "yaw_deg_s": 0.05,
+          "avg_W": 3.78
+        },
+        "STR_R": {
+          "max_roll_deg": 0.09,
+          "max_pitch_deg": 0.18,
+          "dz_mm": 0.98,
+          "spd_cm_s": 3.47,
+          "yaw_deg_s": 0.05,
+          "avg_W": 4.07
+        }
+      },
+      "gait": "wave",
+      "swing_duty": 0.16666666666666666,
+      "imu_pid_10hz": {
+        "kp": 0.8,
+        "kd": 0.03,
+        "ki": 1.5
+      },
+      "lookahead_s": 0.1
+    }
+  ],
+  "note": "Normal real-robot speeds ONLY (5/6 Pentapod Wave, bob-free C1 smooth). High-speed Tripod is MuJoCo-only."
+}

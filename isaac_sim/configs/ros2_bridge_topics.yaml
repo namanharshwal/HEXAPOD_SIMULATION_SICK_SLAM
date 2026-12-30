@@ -1,0 +1,33 @@
+# OmniGraph ROS 2 Bridge Topic Mapping (Isaac Sim <-> ROS 2 Humble / Jazzy / Kilted / Rolling)
+ros2_bridge:
+  clock:
+    topic: /clock
+    type: rosgraph_msgs/msg/Clock
+    direction: isaac_to_ros2
+  joint_states:
+    topic: /joint_states
+    type: sensor_msgs/msg/JointState
+    direction: isaac_to_ros2
+  joint_commands:
+    topic: /joint_commands
+    type: sensor_msgs/msg/JointState
+    direction: ros2_to_isaac
+  lidar_2d_scan:
+    topic: /scan
+    type: sensor_msgs/msg/LaserScan
+    frame_id: lidar_link
+    direction: isaac_to_ros2
+  lidar_3d_cloud:
+    topic: /point_cloud2
+    type: sensor_msgs/msg/PointCloud2
+    frame_id: lidar_link
+    direction: isaac_to_ros2
+  imu:
+    topic: /imu/data
+    type: sensor_msgs/msg/Imu
+    frame_id: imu_link
+    direction: isaac_to_ros2
+  tf:
+    topic: /tf
+    type: tf2_msgs/msg/TFMessage
+    direction: isaac_to_ros2

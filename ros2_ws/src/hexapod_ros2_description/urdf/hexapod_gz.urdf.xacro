@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<!-- Modern Gazebo (Fortress / Harmonic / Jetty) + ros2_control Wrapper for 18-DOF Hexapod -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="hexapod_spider_description">
+  <xacro:include filename="$(find hexapod_ros2_description)/urdf/hexapod_spider_description.urdf"/>
+
+  <!-- ros2_control interface for gz_ros2_control (works on Humble, Jazzy, Kilted, Rolling) -->
+  <ros2_control name="GazeboSimSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <xacro:macro name="hex_joint" params="name lo hi">
+      <joint name="${name}">
+        <command_interface name="position">
+          <param name="min">${lo}</param>
+          <param name="max">${hi}</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+    </xacro:macro>
+    <xacro:macro name="hex_leg" params="leg">
+      <xacro:hex_joint name="${leg}_coxa_joint"  lo="-0.349066" hi="0.349066"/>
+      <xacro:hex_joint name="${leg}_femur_joint" lo="-1.308997" hi="1.308997"/>
+      <xacro:hex_joint name="${leg}_tibia_joint" lo="-2.356194" hi="2.356194"/>
+    </xacro:macro>
+    <xacro:hex_leg leg="fl"/>
+    <xacro:hex_leg leg="ml"/>
+    <xacro:hex_leg leg="rl"/>
+    <xacro:hex_leg leg="fr"/>
+    <xacro:hex_leg leg="mr"/>
+    <xacro:hex_leg leg="rr"/>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find hexapod_ros2_description)/config/hexapod_ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Simulated SICK multiScan-class 2D/3D GPU LiDAR -->
+  <gazebo reference="lidar_link">
+    <sensor name="sick_multiscan_sim" type="gpu_lidar">
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <visualize>true</visualize>
+      <topic>/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159265</min_angle>
+            <max_angle>3.14159265</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0.0</min_angle>
+            <max_angle>0.0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>30.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+    </sensor>
+  </gazebo>
+
+  <!-- Simulated 100 Hz IMU -->
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/imu/data</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+
+  <!-- High-friction hollow rubber ball shoe contacts (mu = 1.8) -->
+  <xacro:macro name="foot_fric" params="leg">
+    <gazebo reference="${leg}_foot_ball_link">
+      <mu1>1.8</mu1>
+      <mu2>1.8</mu2>
+      <kp>250000.0</kp>
+      <kd>15.0</kd>
+    </gazebo>
+  </xacro:macro>
+  <xacro:foot_fric leg="fl"/><xacro:foot_fric leg="ml"/><xacro:foot_fric leg="rl"/>
+  <xacro:foot_fric leg="fr"/><xacro:foot_fric leg="mr"/><xacro:foot_fric leg="rr"/>
+</robot>

@@ -1,0 +1,27 @@
+# Ubuntu 24.04 Noble + ROS 2 Jazzy + Gazebo Harmonic (ros_gz) + RViz2 + SLAM Toolbox
+FROM osrf/ros:jazzy-desktop-full
+ENV DEBIAN_FRONTEND=noninteractive
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-colcon-common-extensions python3-pip \
+    ros-jazzy-ros-gz ros-jazzy-gz-ros2-control \
+    ros-jazzy-ros2-control ros-jazzy-ros2-controllers \
+    ros-jazzy-joint-state-publisher-gui ros-jazzy-xacro \
+    ros-jazzy-slam-toolbox ros-jazzy-teleop-twist-keyboard && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY ros1_ws/src/hexapod_spider_description /workspace/ros1_ws/src/hexapod_spider_description
+COPY ros2_ws /workspace/ros2_ws
+COPY worlds /workspace/worlds
+COPY scripts/setup_ros2_meshes.sh /workspace/scripts/setup_ros2_meshes.sh
+
+RUN bash /workspace/scripts/setup_ros2_meshes.sh && \
+    source /opt/ros/jazzy/setup.bash && \
+    cd /workspace/ros2_ws && colcon build --symlink-install
+
+RUN echo "source /opt/ros/jazzy/setup.bash" >> /root/.bashrc && \
+    echo "source /workspace/ros2_ws/install/setup.bash" >> /root/.bashrc
+
+CMD ["bash"]

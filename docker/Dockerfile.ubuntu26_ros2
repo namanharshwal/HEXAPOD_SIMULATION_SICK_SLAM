@@ -1,0 +1,31 @@
+# Ubuntu 26.04 Resolute + ROS 2 (Kilted / Lyrical / Rolling) + Modern Gazebo (ros_gz) + RViz2
+# Override ROS_DISTRO build-arg if targeting kilted, lyrical, or rolling:
+#   docker build --build-arg ROS_DISTRO=kilted -f docker/Dockerfile.ubuntu26_ros2 .
+ARG ROS_DISTRO=rolling
+FROM osrf/ros:${ROS_DISTRO}-desktop-full
+ARG ROS_DISTRO
+ENV DEBIAN_FRONTEND=noninteractive
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-colcon-common-extensions python3-pip \
+    ros-${ROS_DISTRO}-ros-gz ros-${ROS_DISTRO}-gz-ros2-control \
+    ros-${ROS_DISTRO}-ros2-control ros-${ROS_DISTRO}-ros2-controllers \
+    ros-${ROS_DISTRO}-joint-state-publisher-gui ros-${ROS_DISTRO}-xacro \
+    ros-${ROS_DISTRO}-slam-toolbox ros-${ROS_DISTRO}-teleop-twist-keyboard && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY ros1_ws/src/hexapod_spider_description /workspace/ros1_ws/src/hexapod_spider_description
+COPY ros2_ws /workspace/ros2_ws
+COPY worlds /workspace/worlds
+COPY scripts/setup_ros2_meshes.sh /workspace/scripts/setup_ros2_meshes.sh
+
+RUN bash /workspace/scripts/setup_ros2_meshes.sh && \
+    source /opt/ros/${ROS_DISTRO}/setup.bash && \
+    cd /workspace/ros2_ws && colcon build --symlink-install
+
+RUN echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /root/.bashrc && \
+    echo "source /workspace/ros2_ws/install/setup.bash" >> /root/.bashrc
+
+CMD ["bash"]

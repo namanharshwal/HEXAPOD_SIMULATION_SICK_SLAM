@@ -1,0 +1,47 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Axes: true
+      Show Arrows: true
+      Show Names: false
+      Marker Scale: 0.08
+    - Class: rviz_default_plugins/LaserScan
+      Name: SimulatedSICKScan
+      Enabled: true
+      Topic:
+        Value: /scan
+      Size (m): 0.025
+      Color Transformer: FlatColor
+      Color: 0; 255; 128
+  Global Options:
+    Background Color: 40; 44; 52
+    Fixed Frame: base_footprint
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.05
+      Focal Point: {X: 0.0, Y: 0.0, Z: 0.18}
+      Pitch: 0.42
+      Yaw: 0.78

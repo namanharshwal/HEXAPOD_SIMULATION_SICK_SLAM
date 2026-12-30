@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>hexapod_gait_sim</name>
+  <version>1.0.0</version>
+  <description>Educational simulation-only gait controllers (Pentapod Wave IK, bob-free IMU stabilizer, odometry, safety governor) for HEXAPOD_SIMULATION_SICK_SLAM.</description>
+  <maintainer email="maintainer@example.com">Hexapod Sim Course</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf</exec_depend>
+</package>

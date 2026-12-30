@@ -1,0 +1,498 @@
+<p align="center">
+  <img src="assets/logo_hexapod_hero.png" alt="HEXAPOD_SIMULATION_SICK_SLAM — 18-DOF REV 3.0 URDF Hero Logo" width="100%" />
+</p>
+
+<h1 align="center">HEXAPOD_SIMULATION_SICK_SLAM</h1>
+<p align="center">
+  <strong>A Complete, Simulation-Only, Educational Robotics Course for an 18-DOF Hexapod Platform</strong><br/>
+  <em>Kinematics · URDF / Xacro / MJCF / USD · RViz / RViz2 · Gazebo Classic &amp; Modern Gazebo · SICK-Class LiDAR SLAM · MuJoCo RL · NVIDIA Isaac Sim</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Purpose-Educational%20Simulation%20Only-00b894?style=for-the-badge" alt="Educational Simulation Only"/>
+  <img src="https://img.shields.io/badge/Ubuntu-18.04%20|%2020.04%20|%2022.04%20|%2024.04%20|%2026.04-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu 18.04 to 26.04"/>
+  <img src="https://img.shields.io/badge/ROS-Melodic%20|%20Noetic%20|%20Humble%20|%20Jazzy%20|%20Kilted%20|%20Rolling-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 1 & ROS 2"/>
+  <img src="https://img.shields.io/badge/Simulators-RViz%20|%20Gazebo%20|%20MuJoCo%20|%20Isaac%20Sim-0984e3?style=for-the-badge" alt="Simulators"/>
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"/>
+</p>
+
+> **Educational & Simulation-Only Notice:** This repository contains **purely simulation code, CAD robot descriptions, physics environments, reinforcement learning curricula, and educational course material**. No real-hardware serial drivers, deployment bundles, research manuscripts, patents, or proprietary articles are included. Everything runs safely inside **RViz/RViz2, Gazebo, MuJoCo, and NVIDIA Isaac Sim** with zero physical hardware required.
+
+---
+
+## Visual Gallery (Rendered Directly from the REV 3.0 URDF)
+
+| Upright Stand (`Z = 186.9 mm`, `0.00°` Vertical Tibia) | Mid-Transition (`femur = 0°`, `tibia = +90°`) |
+| :---: | :---: |
+| ![Stand Pose](assets/gallery_stand_perpendicular.png) | ![Mid Transition](assets/gallery_mid_horizontal.png) |
+
+| Flush Seated (`11` Coplanar Base Spikes on `Z = 0`) | Ground-Level `11`-Spike Contact Close-Up |
+| :---: | :---: |
+| ![Seated Pose](assets/gallery_sit_11spikes.png) | ![11 Spike Closeup](assets/gallery_spikes_closeup.png) |
+
+<p align="center">
+  <img src="assets/gallery_seated_gesture.png" alt="Seated Double-Wave Gesture on 11 Base Spikes" width="76%" /><br/>
+  <em>Zero-load seated double front-paw wave perched squarely on all 11 landing spikes (<code>tilt = 0.00°</code>).</em>
+</p>
+
+---
+
+## Table of Contents
+
+- [Course Overview & Learning Outcomes](#course-overview--learning-outcomes)
+- [Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)](#module-0--universal-ubuntu--rosros-2-compatibility-matrix-20182026)
+- [Module 1 — Repository Architecture](#module-1--repository-architecture)
+- [Module 2 — Quick-Start Setup (Auto-Detect, Docker, Conda, venv)](#module-2--quick-start-setup-auto-detect-docker-conda-venv)
+  - [Option A: One-Command Auto-Setup (Native Ubuntu 18.04–26.04)](#option-a-one-command-auto-setup-native-ubuntu-18042604)
+  - [Option B: Docker Containers (Any Ubuntu / Any ROS / Any OS)](#option-b-docker-containers-any-ubuntu--any-ros--any-os)
+  - [Option C: Isolated Conda RoboStack ROS 1 Noetic (on Ubuntu 22.04–26.04)](#option-c-isolated-conda-robostack-ros-1-noetic-on-ubuntu-22042604)
+  - [Option D: Standalone MuJoCo Physics & RL venv](#option-d-standalone-mujoco-physics--rl-venv)
+- [Module 3 — Robot Anatomy, Frames, Masses & Actuator Specs](#module-3--robot-anatomy-frames-masses--actuator-specs)
+- [Module 4 — Kinematics, Perpendicular-Tibia Z-Axis IK & 11-Spike Contact Geometry](#module-4--kinematics-perpendicular-tibia-z-axis-ik--11-spike-contact-geometry)
+- [Module 5 — RViz & RViz2 Visualization](#module-5--rviz--rviz2-visualization)
+- [Module 6 — Gazebo Classic (ROS 1) & Modern Gazebo `ros_gz` (ROS 2)](#module-6--gazebo-classic-ros-1--modern-gazebo-ros_gz-ros-2)
+- [Module 7 — Simulated SICK MultiScan LiDAR & SLAM Toolbox Arena](#module-7--simulated-sick-multiscan-lidar--slam-toolbox-arena)
+- [Module 8 — MuJoCo Physics, Sensor Simulation & Electro-Thermal Model](#module-8--mujoco-physics-sensor-simulation--electro-thermal-model)
+- [Module 9 — Locomotion Mastery: Bob-Free Wave, Tripod & Closed-Loop IMU Leveling](#module-9--locomotion-mastery-bob-free-wave-tripod--closed-loop-imu-leveling)
+- [Module 10 — Interactive Gestures (8 Single-Leg Standing + 12 Seated-Only)](#module-10--interactive-gestures-8-single-leg-standing--12-seated-only)
+- [Module 11 — Reinforcement Learning with PPO (Included 1.5M-Step Policy + Custom Training)](#module-11--reinforcement-learning-with-ppo-included-15m-step-policy--custom-training)
+- [Module 12 — NVIDIA Isaac Sim (4.x / 5.x / 2026) & Isaac Lab Parallel GPU RL](#module-12--nvidia-isaac-sim-4x--5x--2026--isaac-lab-parallel-gpu-rl)
+- [Module 13 — Hands-On Course Labs & Curriculum Exercises](#module-13--hands-on-course-labs--curriculum-exercises)
+- [Module 14 — Troubleshooting & Frequently Asked Questions](#module-14--troubleshooting--frequently-asked-questions)
+- [License & Educational Disclaimer](#license--educational-disclaimer)
+
+---
+
+## Course Overview & Learning Outcomes
+
+This self-contained project turns a high-fidelity **18-DOF articulated hexapod** (`34` URDF links, `69` STL meshes, `18` revolute servo joints, `20 Hz` simulated multiScan-class LiDAR, `100 Hz` IMU, and `16-bit` simulated joint potentiometer encoders) into a **unified four-simulator learning laboratory**.
+
+By completing this course, you will learn how to:
+1. **Model** an articulated legged robot consistently across **URDF/Xacro** (ROS 1 & ROS 2), **MJCF** (MuJoCo), and **USD Articulation** (NVIDIA Isaac Sim) from a single CAD source of truth.
+2. **Validate** frames (`REP-103`), link inertias, collision proxies, exact `11`-spike landing contact geometry, and `270°` servo strokes in **RViz** and **RViz2**.
+3. **Simulate** closed-loop physics, contact friction (`μ = 1.8` rubber ball shoes), PID position controllers, and torque saturation (`1.471 N·m` `RDS3115 MG`) in **Gazebo Classic 9/11**, **Modern Gazebo (Fortress/Harmonic/Jetty)**, **MuJoCo**, and **Isaac Sim PhysX**.
+4. **Build maps** via **SLAM Toolbox** using simulated **SICK multiScan-class** 2D/3D LiDAR scans inside a custom indoor obstacle arena (`worlds/hexapod_slam_lab.*`).
+5. **Design smooth, wobble-free gaits**: eliminate rotation heave bobbing, compare **5/6 Pentapod Wave** vs **3/6 Tripod** gaits, suppress jerk with C¹ raised-cosine swing curves + second-order accel clamps, and stabilize the top LiDAR deck with **closed-loop IMU active leveling** (`≤ 0.2°–0.7°` roll!).
+6. **Train & evaluate RL policies** with **PPO** (`Stable-Baselines3` + `Gymnasium`) incorporating `20 Hz` quantized encoder feedback, domain randomization, and an **electro-thermal Joule heating penalty** (`P = Σ (τ / Kt)² · Ra`).
+7. **Run across any Ubuntu (18.04–26.04) & any ROS/ROS 2 distribution** cleanly with zero host environment conflicts.
+
+---
+
+## Module 0 — Universal Ubuntu & ROS/ROS 2 Compatibility Matrix (2018–2026)
+
+| Ubuntu LTS | Codename | Native ROS / ROS 2 | Gazebo | RViz | MuJoCo RL | Isaac Sim | Docker Service |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **18.04 LTS** | Bionic Beaver | ROS 1 **Melodic** (Py 2.7) | Classic **9** | RViz 1 | `uv` / Docker Py 3.11 | Use Docker on 22.04+ | `melodic` |
+| **20.04 LTS** | Focal Fossa | ROS 1 **Noetic** (Py 3.8) | Classic **11** | RViz 1 | Native venv (`uv`) | Isaac Sim 4.0–4.2 | `noetic` |
+| **22.04 LTS** | Jammy Jellyfish | ROS 2 **Humble** (Py 3.10) | **Fortress** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 4.2 / 4.5 / 5.x | `humble` |
+| **24.04 LTS** | Noble Numbat | ROS 2 **Jazzy** (Py 3.12) | **Harmonic** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 4.5 / 5.x / 2026 | `jazzy` |
+| **26.04 LTS** | Resolute Raccoon | ROS 2 **Kilted / Lyrical / Rolling** | **Jetty** (`ros_gz`) | RViz2 | Native venv (`uv`) | Isaac Sim 5.x / 2026 | `ros2_2026` |
+
+> **Tip:** Want to keep ROS 2 Humble/Jazzy on your host *and* also run ROS 1 Noetic Gazebo Classic? Use **Option B (Docker)** or **Option C (Conda RoboStack)**. Never mix `/opt/ros/<ros1>` and `/opt/ros/<ros2>` in the same shell session!
+
+Full compatibility notes live in [`docs/SIMULATION_COMPATIBILITY_MATRIX.md`](docs/SIMULATION_COMPATIBILITY_MATRIX.md).
+
+---
+
+## Module 1 — Repository Architecture
+
+```text
+HEXAPOD_SIMULATION_SICK_SLAM/
+├── assets/                          # Hero URDF logo banner & rendered reference gallery
+├── course/                          # 4 hands-on lab worksheets (URDF, SLAM, MuJoCo RL, Isaac)
+├── docs/                            # Compatibility matrix (zero research papers or patents)
+├── docker/                          # Dockerfiles for Ubuntu 18.04, 20.04, 22.04, 24.04, 26.04 & MuJoCo
+│   ├── docker-compose.yml
+│   ├── Dockerfile.ubuntu18_melodic
+│   ├── Dockerfile.ubuntu20_noetic
+│   ├── Dockerfile.ubuntu22_humble
+│   ├── Dockerfile.ubuntu24_jazzy
+│   ├── Dockerfile.ubuntu26_ros2
+│   └── Dockerfile.mujoco_rl
+├── worlds/                          # Shared 10 m x 10 m indoor SLAM arenas
+│   ├── hexapod_slam_lab.world       # Gazebo Classic 9/11 world
+│   └── hexapod_slam_lab.sdf         # Modern Gazebo Fortress/Harmonic/Jetty SDF
+├── ros1_ws/src/                     # Complete ROS 1 Catkin workspace (Melodic & Noetic)
+│   ├── hexapod_spider_description/  # Single source-of-truth URDF, Xacro, 69 STLs, RViz, PID yaml
+│   ├── hexapod_gait_sim/            # Pure-sim Pentapod Wave, IMU stabilizer, governor, odometry
+│   ├── hexapod_sim_launch/          # Full Gazebo Classic + RViz + simulated encoder launcher
+│   └── hexapod_slam_sim/            # Simulation-only SLAM Toolbox & costmap params + RViz
+├── ros2_ws/src/                     # Complete ROS 2 Colcon workspace (Humble/Jazzy/Kilted/Rolling)
+│   ├── hexapod_ros2_description/    # gz_ros2_control Xacro, ros_gz_bridge, RViz2, SLAM Toolbox
+│   └── hexapod_ros2_sim_control/    # rclpy bob-free IMU-stabilized Wave/Tripod + sim odometry
+├── mujoco_rl/                       # Portable MuJoCo suite (100% relative paths!)
+│   ├── hardware_params.py           # Exact kinematic, servo, encoder & thermal parameters
+│   ├── build_mjcf.py                # Auto-generates field (4.50 kg) & CAD (3.22 kg) MJCFs
+│   ├── encoder_sim.py               # TCA9548A + 6x ADS1115 (16-bit, 20 Hz, 125 µV/LSB) simulator
+│   ├── sit_stand_controller.py      # Quintic S-curve Z-axis IK (90° perpendicular tibia!)
+│   ├── hexapod_env.py               # Gymnasium RL env (74-dim obs, 18-dim action, Joule thermal loss)
+│   ├── train_ppo.py                 # Parallel PPO trainer (SB3 + VecNormalize + TensorBoard)
+│   ├── eval_policy.py               # 9-mode quantitative evaluator
+│   ├── gestures_library.py          # 8 strictly CG-safe single-leg standing gestures
+│   ├── seated_gestures_library.py   # 12 zero-load seated gestures on 11 landing spikes
+│   ├── gestures_live.py             # Interactive 3D showcase + teleop + speed keys Z/X/C/V/B/N
+│   ├── sit_gestures_live.py         # Interactive 12 seated gestures viewer
+│   ├── sit_stand_live.py            # Sit/Stand Z-axis verifier
+│   ├── record_hud_videos.py         # HD 1280x720 telemetry video generator
+│   └── pretrained/omni_rev3_v2/     # Ready-to-run 1.5M-step PPO policy (~2.1 MB!)
+├── isaac_sim/                       # NVIDIA Isaac Sim (4.x / 5.x / 2026) & Isaac Lab
+│   ├── convert_urdf_to_usd.py       # URDF -> USD Articulation importer w/ RDS3115 MG drives
+│   ├── run_isaac_sim.py             # Standalone runner (Wave/Tripod + IMU leveling + ROS 2 bridge)
+│   ├── isaac_hexapod_cfg.py         # Isaac Lab ArticulationCfg for 4,096-env GPU RL
+│   ├── configs/                     # RTX multiScan LiDAR profile & ROS 2 OmniGraph topic map
+│   └── launch_isaac.sh              # Auto-detects Isaac Sim install path
+└── scripts/                         # Universal auto-setup & launcher scripts
+    ├── setup_auto.sh                # Auto-detects Ubuntu 18.04–26.04 & configures matching stack
+    ├── setup_conda_noetic.sh        # Isolated Conda RoboStack ROS 1 Noetic installer
+    ├── setup_mujoco_venv.sh         # Isolated uv/venv MuJoCo RL installer
+    ├── setup_ros2_meshes.sh         # Symlinks URDF meshes into ros2_ws (zero Git duplication!)
+    ├── launch_rviz.sh               # Auto-launches RViz 1 or RViz2
+    ├── launch_gazebo.sh             # Auto-launches Gazebo Classic or Modern Gazebo
+    ├── launch_slam.sh               # Auto-launches Gazebo Arena + SICK LiDAR + SLAM + RViz
+    ├── launch_mujoco.sh             # Auto-builds MJCF & runs MuJoCo showcase / seated / RL
+    └── launch_isaac.sh              # Launches NVIDIA Isaac Sim
+```
+
+> **Clean Repository Design:** Meshes (`22 MB`, `69` STLs) are stored **once** in `ros1_ws/src/hexapod_spider_description/meshes/` and shared cleanly by ROS 2 (`setup_ros2_meshes.sh`), MuJoCo (`hardware_params.py`), and Isaac Sim (`convert_urdf_to_usd.py`). All `build/`, `install/`, `devel/`, `log/`, `.venv/`, and generated `.xml`/`.usd` artifacts are properly excluded via `.gitignore`.
+
+---
+
+## Module 2 — Quick-Start Setup (Auto-Detect, Docker, Conda, venv)
+
+### Clone First
+```bash
+git clone https://github.com/namanharshwal/HEXAPOD_SIMULATION_SICK_SLAM.git
+cd HEXAPOD_SIMULATION_SICK_SLAM
+```
+
+### Option A: One-Command Auto-Setup (Native Ubuntu 18.04–26.04)
+Automatically detects your Ubuntu version (`18.04`, `20.04`, `22.04`, `24.04`, or `26.04`), configures the matching ROS 1 / ROS 2 workspace, links shared meshes, builds `catkin_make` or `colcon build`, creates the isolated MuJoCo venv, and generates both MJCF physics files:
+
+```bash
+bash scripts/setup_auto.sh
+```
+
+Then launch any simulator with a single command:
+```bash
+bash scripts/launch_rviz.sh       # RViz (ROS 1) or RViz2 (ROS 2)
+bash scripts/launch_gazebo.sh     # Gazebo Classic or Modern Gazebo (ros_gz)
+bash scripts/launch_slam.sh       # 10m×10m Indoor Arena + SICK LiDAR + SLAM Toolbox + RViz
+bash scripts/launch_mujoco.sh     # MuJoCo 3D IMU-Stabilized Showcase
+bash scripts/launch_isaac.sh      # NVIDIA Isaac Sim (4.x / 5.x / 2026)
+```
+
+### Option B: Docker Containers (Any Ubuntu / Any ROS / Any OS)
+Run **any** ROS/ROS 2 generation cleanly with GUI forwarding — zero host pollution:
+
+```bash
+xhost +local:docker
+
+# Pick your target environment:
+docker compose -f docker/docker-compose.yml run --rm melodic     # Ubuntu 18.04 + ROS 1 Melodic + Gazebo 9
+docker compose -f docker/docker-compose.yml run --rm noetic      # Ubuntu 20.04 + ROS 1 Noetic  + Gazebo 11
+docker compose -f docker/docker-compose.yml run --rm humble      # Ubuntu 22.04 + ROS 2 Humble  + Gazebo Fortress
+docker compose -f docker/docker-compose.yml run --rm jazzy       # Ubuntu 24.04 + ROS 2 Jazzy   + Gazebo Harmonic
+docker compose -f docker/docker-compose.yml run --rm ros2_2026   # Ubuntu 26.04 + ROS 2 Rolling + Gazebo Jetty
+docker compose -f docker/docker-compose.yml run --rm mujoco      # Cross-platform MuJoCo RL (Python 3.11)
+```
+
+For ROS 2 Kilted or Lyrical specifically on Ubuntu 26.04:
+```bash
+ROS2_2026_DISTRO=kilted docker compose -f docker/docker-compose.yml run --rm ros2_2026
+```
+
+Inside the container, launch immediately:
+- **ROS 1 (`melodic` / `noetic`):** `roslaunch hexapod_slam_sim sick_slam_sim.launch`
+- **ROS 2 (`humble` / `jazzy` / `ros2_2026`):** `ros2 launch hexapod_ros2_description sick_slam_sim.launch.py`
+
+### Option C: Isolated Conda RoboStack ROS 1 Noetic (on Ubuntu 22.04–26.04)
+Prefer running ROS 1 Gazebo Classic 11 natively alongside host ROS 2 without Docker?
+```bash
+bash scripts/setup_conda_noetic.sh
+conda activate hexapod_ros1
+cd ros1_ws && catkin_make
+```
+Our launcher scripts (`launch_rviz.sh`, `launch_gazebo.sh`, `launch_slam.sh`) automatically unset conflicting ROS 2 variables (`ROS_DISTRO`, `AMENT_PREFIX_PATH`, `COLCON_PREFIX_PATH`, `PYTHONPATH`, `LD_LIBRARY_PATH`) and isolate `ROS_HOME` to `.ros/`.
+
+### Option D: Standalone MuJoCo Physics & RL venv
+No ROS needed at all! Works on Linux/macOS with Python 3.11 (`uv` recommended, falls back to standard `venv`):
+```bash
+bash scripts/setup_mujoco_venv.sh
+bash scripts/launch_mujoco.sh showcase     # Full interactive showcase + teleop + IMU leveling
+bash scripts/launch_mujoco.sh seated       # 12 zero-load seated gestures on 11 spikes
+bash scripts/launch_mujoco.sh sit_stand    # Pure Z-axis sit <-> stand cycle verifier
+bash scripts/launch_mujoco.sh rl           # Live 1.5M-step PPO policy viewer
+bash scripts/launch_mujoco.sh eval         # 9-mode quantitative benchmark
+```
+
+---
+
+## Module 3 — Robot Anatomy, Frames, Masses & Actuator Specs
+
+All simulators share the exact same **REV 3.0** physical constants (`mujoco_rl/hardware_params.py`):
+
+| Specification | Value | Simulation Note |
+| :--- | :--- | :--- |
+| **Degrees of Freedom** | **18 DOF** (6 legs × 3 joints: `coxa`, `femur`, `tibia`) | Ordered `fl, ml, rl, fr, mr, rr` |
+| **URDF Kinematic Tree** | `34` links (`base_footprint → base_link → ... → *_foot_link`) | `69` binary STL meshes (`22 MB`) |
+| **Total Mass (CAD Mode)** | `3.222 kg` (`base_link` = `2.064 kg`) | Bare structure without payload |
+| **Total Mass (Field Mode)** | **`4.500 kg`** | Includes simulated battery & dorsal LiDAR (`+1.278 kg`) |
+| **Link Lengths (CAD REV 3.0)** | Coxa `34.0 mm` · Femur `89.4 mm` · Tibia `116.58 mm` | Ball center to ground: `32.5 mm` (`OD 65 mm`) |
+| **Actuator Model** | `18× RDS3115 MG` class position servos | Stall torque **`1.471 N·m`** (`15 kg·cm`), speed `6.28 rad/s` |
+| **Servo Stroke** | `16× 270°` (`±135°`) · `2× 180°` rear femurs (`rl`/`rr`) | Tibia `±135°` enables vertical-tibia sitting |
+| **Coxa Joint Limit** | `±20.0°` (`±0.3491 rad`) | Collision-free CAD verified |
+| **Foot Contact Model** | Analytic sphere `r = 32.5 mm`, **`μ = 1.8`** | Hollow rubber ball shoes (`kp = 250,000`, `kd = 15`) |
+| **Base Landing Spikes** | **`11` coplanar conical tips** (`z_min = -81.90 mm`) | `6` outer (`r=2.3 mm`), `4` inner (`r=3.8 mm`), `1` center (`r=6.7 mm`) |
+| **Nominal Standing Height** | **`186.9 mm`** (`base_link` above `Z = 0`) | `coxa = 0°`, `femur = +25°`, `tibia = +65°` (`0.00°` vertical tibia) |
+| **LiDAR Frame (`lidar_link`)** | `z = +188.755 mm` above `base_link` | `360°`, `720` samples, `0.05–30 m`, `20 Hz` |
+| **IMU Frame (`imu_link`)** | `z = +25.0 mm` above `base_link` | `100 Hz` accel + gyro + quaternion |
+
+### Joint Sign Convention (REV 3.0 vs Legacy Delta-IK)
+| Joint Type | Axis Sign Multiplier | Example (Stand) | Example (Sit) |
+| :--- | :---: | :---: | :---: |
+| `coxa` (`fl..rr_coxa_joint` ↔ `j_c1_*`) | `+1` | `0.0°` | `0.0°` |
+| `femur` (`fl..rr_femur_joint` ↔ `j_thigh_*`) | `+1` | `+25.0°` | `-60.6°` |
+| `tibia` (`fl..rr_tibia_joint` ↔ `j_tibia_*`) | **`-1`** | `+65.0°` (legacy `-65.0°`) | `+135.0°` (legacy `-135.0°`) |
+
+---
+
+## Module 4 — Kinematics, Perpendicular-Tibia Z-Axis IK & 11-Spike Contact Geometry
+
+### 1. Perpendicular-Tibia Constraint (`femur + tibia = 90°`)
+To move the chassis straight **up and down along the Z-axis** with **zero horizontal foot slip** and minimal lateral servo torque, enforce:
+
+$$\theta_{\text{femur}} + \theta_{\text{tibia}} = 90^\circ$$
+
+Given a desired chassis height $z \in [0.0859, 0.2123]\ \text{m}$:
+
+$$\theta_{\text{femur}} = \arcsin\!\left(\frac{z - L_{\text{tibia,outer}}}{L_{\text{femur}}}\right), \qquad \theta_{\text{tibia}} = \frac{\pi}{2} - \theta_{\text{femur}}$$
+
+where $L_{\text{femur}} = 0.08940\ \text{m}$ and $L_{\text{tibia,outer}} = 0.11658 + 0.03250 = 0.14908\ \text{m}$.
+
+| Pose | Base `Z` | Coxa | Femur | Tibia | Tibia Tilt |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Upright Stand** | `186.9 mm` | `0.0°` | `+25.0°` | `+65.0°` | **`0.00°` (exact vertical)** |
+| **Horizontal Mid** | `149.1 mm` | `0.0°` | `0.0°` | `+90.0°` | **`0.00°` (exact vertical)** |
+| **Lowest Exact Vertical** | `85.9 mm` | `0.0°` | `-45.0°` | `+135.0°` | **`0.00°` (exact vertical)** |
+| **CAD Nominal Spike Sit** | `81.9 mm` | `0.0°` | `-48.7°` | `+135.0°` | `3.55°` |
+| **Margin-Calibrated Flush Sit** | `81.9 mm` | `0.0°` | **`-60.6°`** | **`+135.0°`** | `15.6°` (closes `15 mm` floor tolerance) |
+
+### 2. Quintic Minimum-Jerk S-Curve Trajectory
+All sit/stand transitions use a $C^2$-continuous quintic polynomial so velocity **and** acceleration start and end at exact zero — preventing gear shock:
+
+$$s(p) = 10p^3 - 15p^4 + 6p^5, \qquad p \in [0, 1], \qquad s'(0)=s'(1)=s''(0)=s''(1)=0$$
+
+### 3. Exact 11-Spike Contact Modeling (`base_bottom.STL`)
+Inspection of the `2,955`-vertex `base_bottom.STL` mesh reveals **11 coplanar flat landing tips** at local `z = -0.08190 m`:
+- **6 outer perimeter spikes** (`r = 2.3 mm`): `(±0.1071, ±0.0461)`, `(0.0000, ±0.0800)`
+- **4 inner ring spikes** (`r = 3.8 mm`): `(±0.0505, ±0.0218)`
+- **1 central column spike** (`r = 6.7 mm`): `(0.0000, 0.0000)`
+
+In MuJoCo (`build_mjcf.py`), all 11 spikes carry analytic collision spheres (`z_center = -0.08190 + r`). In settled `SIT_HOLD`, MuJoCo achieves **`base_z = 81.897 mm`, `tilt = 0.0002°`, `ncon = 11` active contacts** (every spike between `-0.0026 mm` and `-0.0034 mm`).
+
+---
+
+## Module 5 — RViz & RViz2 Visualization
+
+### ROS 1 (Ubuntu 18.04 Melodic / 20.04 Noetic / Conda Noetic)
+```bash
+bash scripts/launch_rviz.sh ros1
+# or directly:
+roslaunch hexapod_spider_description display.launch
+```
+Uses `Fixed Frame: base_footprint`, displays all 34 links, authentic 16-color CAD materials, TF axes, and `/scan` LaserScan overlay.
+
+### ROS 2 (Ubuntu 22.04 Humble / 24.04 Jazzy / 26.04 Kilted, Lyrical, Rolling)
+```bash
+bash scripts/setup_ros2_meshes.sh   # one-time mesh symlink + URDF rewrite
+bash scripts/launch_rviz.sh ros2
+# or directly:
+ros2 launch hexapod_ros2_description display_rviz2.launch.py
+```
+
+---
+
+## Module 6 — Gazebo Classic (ROS 1) & Modern Gazebo `ros_gz` (ROS 2)
+
+Both Gazebo stacks load the **exact same robot geometry**, high-friction `μ = 1.8` rubber ball shoes, `50 Hz` position controllers, `100 Hz` IMU, `20 Hz` `360°` LiDAR, and custom indoor SLAM arena (`worlds/hexapod_slam_lab.*`).
+
+| Feature | Gazebo Classic (ROS 1) | Modern Gazebo (ROS 2) |
+| :--- | :--- | :--- |
+| **Gazebo Versions** | Gazebo 9 (18.04) / Gazebo 11 (20.04) | Fortress (22.04) / Harmonic (24.04) / Jetty (26.04) |
+| **Control Plugin** | `libgazebo_ros_control.so` | `gz_ros2_control::GazeboSimROS2ControlPlugin` |
+| **LiDAR Plugin** | `libgazebo_ros_laser.so` (`ray`) | Native `gpu_lidar` + `ros_gz_bridge` |
+| **IMU Plugin** | `libgazebo_ros_imu_sensor.so` | Native `gz-sim-imu-system` + `ros_gz_bridge` |
+| **Launch Command** | `bash scripts/launch_gazebo.sh ros1` | `bash scripts/launch_gazebo.sh ros2` |
+| **Gait Node** | `imu_body_stabilizer.py` (`stabilized` / `legacy`) | `hexapod_imu_gait_node` (`rclpy`) |
+
+---
+
+## Module 7 — Simulated SICK MultiScan LiDAR & SLAM Toolbox Arena
+
+The shared **10 m × 10 m** indoor SLAM arena (`worlds/hexapod_slam_lab.world` & `.sdf`) includes:
+- Perimeter walls with interior room divider and doorway
+- Asymmetric orange pillars (`pillar_nw`, `pillar_se`) to eliminate rotational symmetry during loop closure
+- Rotated green crates (`box_ne`, `box_sw`) for crisp geometric scan-matching features
+
+### Run Full SLAM Simulation
+```bash
+# Auto-selects ROS 1 or ROS 2!
+bash scripts/launch_slam.sh
+```
+
+In a second terminal, drive the hexapod around the pillars with standard teleop keys:
+```bash
+# ROS 1:
+rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+# ROS 2:
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
+| Key | Motion | Key | Motion |
+| :---: | :--- | :---: | :--- |
+| `i` | Forward (`+X`) | `u` | Strafe Left (`+Y`) |
+| `,` | Backward (`-X`) | `o` | Strafe Right (`-Y`) |
+| `j` | Rotate Left (`+Yaw`) | `k` / `Space` | Smooth Stop |
+| `l` | Rotate Right (`-Yaw`) | | |
+
+### Save Your Map
+```bash
+# ROS 1:
+rosrun map_server map_saver -f my_slam_map
+# ROS 2:
+ros2 run nav2_map_server map_saver_cli -f my_slam_map
+```
+
+> **Note on `sick_scan_xd`:** Rather than vendoring 67 MB of upstream C++ driver code, this simulation course emits native multiScan-class `/scan` (`720` beams, `360°`, `0.05–30 m`, `20 Hz`, `σ = 0.01 m` Gaussian noise) directly in Gazebo Classic, Modern Gazebo, and Isaac Sim (`isaac_sim/configs/rtx_sick_multiscan.json`).
+
+---
+
+## Module 8 — MuJoCo Physics, Sensor Simulation & Electro-Thermal Model
+
+`mujoco_rl/` provides blazing-fast `500 Hz` physics (`2 ms` step, `implicitfast` integrator, `Newton` elliptic friction cone solver) with:
+- **Exact `build_mjcf.py` converter** reading `hexapod_spider_description.urdf` directly — zero manual XML drift!
+- **`ADS1115EncoderSim` (`encoder_sim.py`):** Simulates `TCA9548A` (`0x70`) + `6× ADS1115` (`0x48`, `±4.096 V` FSR, `125 µV/LSB`, `20 Hz` zero-order hold, realistic bias/noise).
+- **Electro-Thermal Joule Heat Model:** Tracks instantaneous resistive winding power across all 18 servos:
+
+$$P_{\text{Joule}} = \sum_{i=1}^{18} \left(\frac{\tau_i}{K_t}\right)^2 R_a, \qquad K_t = 0.996\ \text{N}\!\cdot\!\text{m/A}, \quad R_a = 1.58\ \Omega$$
+
+- **500 Hz Substep Interpolation:** Linearly interpolates actuator commands across all 10 physics substeps inside every `20 ms` control tick to eliminate stair-step jitter completely.
+
+### Smoothness Engineering Results (Before → After)
+| Phase | Unfiltered `MaxΔq/tick` | Smoothed `MaxΔq/tick` | Unfiltered Jerk `MaxΔ²q` | Smoothed Jerk `MaxΔ²q` | Improvement |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Walk (All 6 Directions) | `34.0°–36.6°` | **`1.49°`** | `34.0°–36.6°` | **`0.40°`** | **`91.6×` less jerk** |
+| Stand Wave Reset | `11.46°` | **`1.38°`** | `12.92°` | **`0.34°`** | **`38.0×` less jerk** |
+| Single-Leg Foot Taps | `1.96°` | **`1.49°`** | `2.61°` | **`0.27°`** | **`9.7×` less jerk** |
+| Seated Hold (`11` Spikes) | — | **`0.00°`** | — | **`0.00°`** | `tilt = 0.0002°` |
+
+---
+
+## Module 9 — Locomotion Mastery: Bob-Free Wave, Tripod & Closed-Loop IMU Leveling
+
+### Why Did the Top LiDAR Deck Wobble Originally?
+Diagnostic profiling uncovered **3 exact causes**:
+1. **Unintended `15 mm` rotation bobbing** (`z -= |vt| · |sweep| · 0.015` in legacy IK caused `ROT_L`/`ROT_R` to drop `186.1 → 170.9 mm` every step!).
+2. **Half-sine foot-lift slams** (`sin(πp)` hits peak vertical velocity right at touchdown; replaced with C¹ raised-cosine `0.5·(1 - cos(2πp))` for **zero velocity slam**!).
+3. **No closed-loop roll/pitch leveling** (`4.50 kg` top-heavy chassis tilted `2.2°–3.3°` over lifted legs).
+
+### Closed-Loop IMU Active Body Leveling Law
+For each leg $i$ with lever arm $(x_i, y_i)$ in `base_link`:
+
+$$\Delta z_i = -\bigl(K_p \phi + K_d \dot{\phi} + K_i \!\int\!\phi\,dt\bigr)\, y_i \;+\; \bigl(K_p \theta + K_d \dot{\theta} + K_i \!\int\!\theta\,dt\bigr)\, x_i$$
+
+$$\Delta q_{\text{femur},i} = \frac{\Delta z_i}{0.081}, \qquad \Delta q_{\text{tibia},i} = -\Delta q_{\text{femur},i} \quad (\text{keeps tibia } 90^\circ \text{ vertical!})$$
+
+### Verified Multi-Speed Stability Table (`4.50 kg` Field Load, `1.471 N·m` Servos)
+
+| Preset | Live Key | Gait | Cycle | Fwd Speed | Turn Speed | Strafe Speed | Worst Roll | Worst Pitch | Max Bob (`dz`) | Avg Heat |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`ultra_calm`** | `Z` | Wave 5/6 | `2.80 s` | `4.5 cm/s` | `8.6°/s` | `2.3 cm/s` | **`0.49°`** | **`0.36°`** | **`1.7 mm`** | `5.6 W` |
+| **`smooth`** *(default)* | `X` | Wave 5/6 | `2.00 s` | `7.2 cm/s` | `13.3°/s` | `3.5 cm/s` | **`0.73°`** | **`0.57°`** | **`2.7 mm`** | `6.1 W` |
+| **`cruise`** | `C` | Wave 5/6 | `1.50 s` | `10.4 cm/s` | `18.3°/s` | `5.2 cm/s` | **`1.04°`** | **`1.15°`** | **`3.9 mm`** | `6.5 W` |
+| **`brisk`** | `V` | Wave 5/6 | `1.20 s` | `13.6 cm/s` | `23.1°/s` | `6.5 cm/s` | **`0.54°`** | **`0.90°`** | **`3.8 mm`** | `7.1 W` |
+| **`fast_tripod`** | `B` | Tripod 3/6 | `1.30 s` | **`14.4 cm/s`** | **`30.6°/s`** | **`8.5 cm/s`** | **`0.64°`** | **`1.24°`** | **`4.6 mm`** | **`6.6 W`** |
+| **`turbo_tripod`** | `N` | Tripod 3/6 | `1.00 s` | **`18.3 cm/s`** | **`38.8°/s`** | **`10.8 cm/s`** | **`0.67°`** | **`1.22°`** | **`3.7 mm`** | **`7.5 W`** |
+
+> **Key Robotics Lesson:** Under `10 Hz` rate-limited control loops (like UART-driven platforms), high `500 Hz` PID gains (`kp = 2.6`) over-correct by `100 ms` and oscillate (`9–12°`). Adding **`100 ms` cycle lookahead + phase-lag-safe gains (`kp=0.8, kd=0.03, ki=1.5`)** makes even **`turbo_tripod`** rock-steady (`0.67°` roll, `3.7 mm` bob)!
+
+---
+
+## Module 10 — Interactive Gestures (8 Single-Leg Standing + 12 Seated-Only)
+
+### 8 CG-Safe Single-Leg Standing Gestures (`mujoco_rl/gestures_library.py`)
+All 5 stance legs remain locked inside the fixed safe stand (`0°, +25°, +65°`, `Z = 186.9 mm`) with active IMU leveling — keeping the center of gravity strictly inside the 5-leg support polygon (`max_tilt ≤ 0.28°`, `min_stance = 5`):
+`1` `wave_right_hand` · `2` `wave_left_hand` · `3` `salute_right` · `4` `happy_tippy_taps` · `5` `tap_right_foot` · `6` `tap_left_foot` · `7` `peek_rear_left` · `8` `peek_rear_right`
+
+### 12 Zero-Load Seated-Only Gestures (`mujoco_rl/seated_gestures_library.py`)
+Performed while resting squarely on all `11` landing spikes (`base_z = 81.9 mm`, **`0.00°` tilt across all 12/12!**):
+`sit_wave_right` · `sit_wave_left` · `sit_double_wave` · `sit_clap_happy` · `sit_salute` · `sit_peekaboo` · `sit_drum_roll` · `sit_butterfly_stretch` · `sit_rear_wag` · `sit_sleepy_tuck` · `sit_dj_beats` · `sit_thankyou_bow`
+
+Launch interactively:
+```bash
+bash scripts/launch_mujoco.sh seated
+```
+
+---
+
+## Module 11 — Reinforcement Learning with PPO (Included 1.5M-Step Policy + Custom Training)
+
+`mujoco_rl/hexapod_env.py` implements a **residual-IK PPO Gymnasium environment**:
+- **Observation (`74` dims):** body gravity (`3`), gyro (`3`), linear velocity (`3`), command `[vx, vy, wz]` (`3`), simulated `20 Hz` ADS1115 joint positions (`18`), encoder velocities (`18`), previous action (`18`), foot touch forces (`6`), gait phase `[sin, cos]` (`2`).
+- **Action (`18` dims):** bounded residual joint corrections around the Pentapod Wave Delta-IK baseline (`residual_scale = 0.14 rad`).
+- **Reward terms:** exponential velocity tracking (`r_lin`, `r_ang`), upright posture penalty, target height penalty (`188.9 mm`), roll/pitch angular rate damping, **electro-thermal Joule heat penalty**, action smoothness, Pentapod stance bonus, and alive reward.
+- **Domain randomization:** floor friction (`0.75–1.25×`), chassis payload (`3.22–4.75 kg`), actuator stiffness (`0.85–1.15×`), sensor noise, and periodic lateral pushes.
+
+### Included Pretrained 1.5M-Step Policy (`mujoco_rl/pretrained/omni_rev3_v2/`)
+- Training: `1,505,280` steps (`12` parallel envs, `ep_rew_mean: -18.2 → +919`, `eval/mean_reward: 1,302.6 ± 167.0`, `explained_var: 0.925`).
+- Run live right away: `bash scripts/launch_mujoco.sh rl`
+- Benchmark all 9 modes: `bash scripts/launch_mujoco.sh eval`
+- Train your own policy:
+```bash
+bash scripts/launch_mujoco.sh train --timesteps 1000000 --n-envs 12 --run-name my_hexapod_ppo --residual-scale 0.14
+tensorboard --logdir mujoco_rl/logs
+```
+
+---
+
+## Module 12 — NVIDIA Isaac Sim (4.x / 5.x / 2026) & Isaac Lab Parallel GPU RL
+
+The `isaac_sim/` directory brings the exact same 18-DOF REV 3.0 URDF into **NVIDIA Isaac Sim** with RTX ray-traced multiScan-class LiDAR and optional ROS 2 OmniGraph bridging:
+
+```bash
+# Auto-detect Isaac Sim (4.2, 4.5, 5.x, 2026), convert URDF -> USD, and launch!
+bash scripts/launch_isaac.sh --mode walk --gait wave
+bash scripts/launch_isaac.sh --mode walk --gait tripod --cycle-s 1.3
+bash scripts/launch_isaac.sh --mode sit_stand
+bash scripts/launch_isaac.sh --mode walk --enable-ros2    # streams /scan, /imu/data, /tf -> RViz2!
+```
+
+For massively parallel GPU RL (`1,024–4,096` robots simultaneously), import `build_isaaclab_articulation_cfg()` from [`isaac_sim/isaac_hexapod_cfg.py`](isaac_sim/isaac_hexapod_cfg.py). See [`isaac_sim/README.md`](isaac_sim/README.md) for details.
+
+---
+
+## Module 13 — Hands-On Course Labs & Curriculum Exercises
+
+| Lab | Topic | File | Estimated Time |
+| :---: | :--- | :--- | :---: |
+| **Lab 01** | Kinematics, Frames, URDF Inspection & `90°` Tibia IK | [`course/LAB_01_KINEMATICS_URDF.md`](course/LAB_01_KINEMATICS_URDF.md) | `45 min` |
+| **Lab 02** | Gazebo Arena, Simulated SICK LiDAR & Indoor SLAM Toolbox | [`course/LAB_02_GAZEBO_RVIZ_SLAM.md`](course/LAB_02_GAZEBO_RVIZ_SLAM.md) | `60 min` |
+| **Lab 03** | MuJoCo Contact Physics, Thermal Power, Gaits & PPO RL | [`course/LAB_03_MUJOCO_RL_THERMAL.md`](course/LAB_03_MUJOCO_RL_THERMAL.md) | `90 min` |
+| **Lab 04** | NVIDIA Isaac Sim, RTX LiDAR, ROS 2 Bridge & Isaac Lab | [`course/LAB_04_ISAAC_SIM_LAB.md`](course/LAB_04_ISAAC_SIM_LAB.md) | `60 min` |
+
+---
+
+## Module 14 — Troubleshooting & Frequently Asked Questions
+
+- **RViz / RViz2 shows `No transform from [xxx_link] to [base_footprint]`:** Ensure `robot_state_publisher` and either `joint_state_publisher_gui` or the gait node are running, and confirm `Global Options → Fixed Frame` is set to `base_footprint`.
+- **Gazebo / RViz conflict with host ROS 2:** Never source both ROS 1 and ROS 2 in the same terminal. Use `scripts/launch_*.sh` (which auto-sanitizes env vars) or the Docker containers in `docker/`.
+- **Conda RoboStack `gzserver` `pthread_mutex_lock` assertion on Gazebo 11.15.1:** Caused by an 8-byte `tbb::task_group` ABI shift between `tbb 2021.13` and `tbb 2022.x`. Use `docker/Dockerfile.ubuntu20_noetic` or compile `gazebo_ros_pkgs` against `tbb 2021.13` headers (`-isystem`).
+- **Headless MuJoCo rendering errors (`GLFW` / `XDG_RUNTIME_DIR`):** Export `MUJOCO_GL=egl` (or `osmesa`) when running without a desktop display.
+- **ROS 2 says `URDF/meshes not linked yet`:** Run `bash scripts/setup_ros2_meshes.sh` before `colcon build`.
+- **MuJoCo viewer won't open on Wayland/X11:** Pass `DISPLAY=:0` or `:1` matching your desktop session (`echo $DISPLAY`).
+
+---
+
+## License & Educational Disclaimer
+
+Released under the **[MIT License](LICENSE)** strictly for **educational, academic, and simulation learning purposes**. All robot models, parameters, sensors, and controllers in this repository are configured for virtual experimentation inside RViz/RViz2, Gazebo, MuJoCo, and NVIDIA Isaac Sim.

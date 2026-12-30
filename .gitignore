@@ -1,0 +1,56 @@
+# Build, install, devel & log directories (ROS 1 catkin & ROS 2 colcon)
+build/
+install/
+devel/
+log/
+logs/
+.catkin_workspace
+.colcon_install_layout
+.ros/
+*.log
+
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Generated simulator artifacts (rebuild cleanly via scripts/)
+mujoco_rl/assets/*.xml
+mujoco_rl/models/
+mujoco_rl/logs/
+isaac_sim/assets/*.usd
+isaac_sim/assets/*.usda
+isaac_sim/assets/*.usdc
+ros2_ws/src/hexapod_ros2_description/meshes/
+ros2_ws/src/hexapod_ros2_description/urdf/hexapod_spider_description.urdf
+
+# Recorded videos & temporary outputs
+videos/
+*.mp4
+*.avi
+*.bag
+*.db3
+*.mcap
+*.zip
+!mujoco_rl/pretrained/**/*.zip
+*.tar.gz
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
+*.swp
+
+# Safety: never commit credentials or tokens
+.env
+*.pem
+*.key
+*token*
+*secret*

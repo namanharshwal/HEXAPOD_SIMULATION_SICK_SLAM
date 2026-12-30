@@ -1,0 +1,38 @@
+{
+  "class": "sensor",
+  "type": "lidar",
+  "name": "SICK_MultiScan_Sim_Profile",
+  "driveWorksFriendlyName": "SICK_MultiScan_Sim",
+  "profile": {
+    "scanType": "rotary",
+    "intensityProcessing": "normalization",
+    "rayType": "IDEALIZED",
+    "nearRangeM": 0.05,
+    "farRangeM": 30.0,
+    "startAzimuthDeg": -180.0,
+    "endAzimuthDeg": 180.0,
+    "upElevationDeg": 42.5,
+    "downElevationDeg": -22.5,
+    "rangeResolutionM": 0.01,
+    "rangeAccuracyM": 0.01,
+    "avgPower": 0.002,
+    "waveLengthNm": 905.0,
+    "pulseTimeNs": 6,
+    "azimuthErrorMean": 0.0,
+    "azimuthErrorStd": 0.02,
+    "elevationErrorMean": 0.0,
+    "elevationErrorStd": 0.02,
+    "maxReturns": 1,
+    "scanRateBaseHz": 20.0,
+    "reportRateBaseHz": 36000,
+    "numberOfEmitters": 16,
+    "emitterStateCount": 1,
+    "emitterStates": [
+      {
+        "azimuthDeg": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "elevationDeg": [-22.5, -18.2, -13.9, -9.6, -5.3, -1.0, 3.3, 7.6, 11.9, 16.2, 20.5, 24.8, 29.1, 33.4, 37.8, 42.5]
+      }
+    ],
+    "intensityMappingType": "LINEAR"
+  }
+}

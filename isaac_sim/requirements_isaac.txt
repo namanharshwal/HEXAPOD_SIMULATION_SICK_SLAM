@@ -1,0 +1,4 @@
+# Optional pip-based Isaac Sim install (Python 3.10 / 3.11, RTX GPU required)
+# --extra-index-url https://pypi.nvidia.com
+isaacsim[all,extscache]>=4.5.0
+numpy>=1.26.0

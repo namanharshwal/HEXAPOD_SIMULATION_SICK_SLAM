@@ -1,0 +1,11 @@
+<launch>
+  <arg name="speed_profile" default="smooth"/>
+  <arg name="use_imu" default="true"/>
+  <node name="imu_body_stabilizer" pkg="hexapod_gait_sim" type="imu_body_stabilizer.py" output="screen">
+    <param name="speed_profile" value="$(arg speed_profile)"/>
+    <param name="use_imu" value="$(arg use_imu)"/>
+    <param name="use_10hz_gains" value="false"/>
+    <param name="imu_topic" value="/imu/data"/>
+    <param name="output_topic" value="/phantomx/gui_commands"/>
+  </node>
+</launch>

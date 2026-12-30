@@ -1,0 +1,66 @@
+<launch>
+  <!-- Complete Simulation-Only Gazebo Classic + RViz + SICK LiDAR + IMU + Gait Engine -->
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gazebo_gui" default="true"/>
+  <arg name="rviz" default="true"/>
+  <arg name="world_name" default="$(find hexapod_sim_launch)/../../../worlds/hexapod_slam_lab.world"/>
+  <arg name="gait_mode" default="stabilized"/> <!-- stabilized | legacy -->
+  <arg name="speed_profile" default="smooth"/>  <!-- smooth | ultra_calm -->
+  <arg name="z" default="0.22"/>
+
+  <!-- 1. Gazebo indoor SLAM lab arena -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="$(arg gazebo_gui)"/>
+  </include>
+
+  <!-- 2. Load 18-DOF Hexapod URDF + Gazebo ros_control + SICK multiScan 2D ray + IMU -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find hexapod_spider_description)/urdf/hexapod_spider_description.xacro'"/>
+  <rosparam file="$(find hexapod_spider_description)/config/hexapod_controllers.yaml" command="load"/>
+
+  <node name="spawn_hexapod" pkg="gazebo_ros" type="spawn_model" output="screen"
+        args="-param robot_description -urdf -model hexapod_spider -z $(arg z)"/>
+
+  <!-- 3. Spawn 18 PositionJointInterface controllers + 50 Hz joint_state_controller -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen" ns="/hexapod"
+        args="joint_state_controller
+              fl_coxa_joint_controller fl_femur_joint_controller fl_tibia_joint_controller
+              ml_coxa_joint_controller ml_femur_joint_controller ml_tibia_joint_controller
+              rl_coxa_joint_controller rl_femur_joint_controller rl_tibia_joint_controller
+              fr_coxa_joint_controller fr_femur_joint_controller fr_tibia_joint_controller
+              mr_coxa_joint_controller mr_femur_joint_controller mr_tibia_joint_controller
+              rr_coxa_joint_controller rr_femur_joint_controller rr_tibia_joint_controller"/>
+
+  <!-- 4. Robot State Publisher (TF for RViz & SLAM) -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+    <remap from="/joint_states" to="/hexapod/joint_states"/>
+  </node>
+
+  <!-- 5. Simulation-only Gait Engine (choose bob-free IMU-stabilized or legacy Pentapod wave) -->
+  <node if="$(eval arg('gait_mode') == 'stabilized')" name="imu_body_stabilizer" pkg="hexapod_gait_sim"
+        type="imu_body_stabilizer.py" output="screen">
+    <param name="speed_profile" value="$(arg speed_profile)"/>
+    <param name="use_imu" value="true"/>
+    <param name="imu_topic" value="/imu/data"/>
+    <param name="output_topic" value="/phantomx/gui_commands"/>
+  </node>
+  <node if="$(eval arg('gait_mode') == 'legacy')" name="spider_gait_engine" pkg="hexapod_gait_sim"
+        type="spider_gait_engine.py" output="screen"/>
+
+  <!-- 6. Simulation Safety Governor (joint clamps + 0.20 rad/tick slew limit) -->
+  <node name="motor_safety_governor" pkg="hexapod_gait_sim" type="motor_safety_governor.py" output="screen"/>
+
+  <!-- 7. Safe Gazebo command bridge (/phantomx/safe_joint_states -> /hexapod/*_controller/command) -->
+  <node name="gazebo_safe_command_bridge" pkg="hexapod_sim_launch" type="gazebo_safe_command_bridge.py" output="screen"/>
+
+  <!-- 8. Simulated ADS1115 + TCA9548A 16-bit 20 Hz encoder feedback mirror -->
+  <node name="sim_encoder_feedback_publisher" pkg="hexapod_sim_launch" type="sim_encoder_feedback.py" output="screen"/>
+
+  <!-- 9. RViz visualization -->
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz"
+        args="-d $(find hexapod_spider_description)/rviz/hexapod.rviz"/>
+</launch>

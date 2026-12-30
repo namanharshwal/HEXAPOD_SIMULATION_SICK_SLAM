@@ -1,0 +1,24 @@
+# Ubuntu 20.04 Focal + ROS 1 Noetic + Gazebo 11 + RViz (Simulation Only)
+FROM osrf/ros:noetic-desktop-full
+ENV DEBIAN_FRONTEND=noninteractive
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-catkin-tools python3-rosdep python3-pip \
+    ros-noetic-ros-control ros-noetic-ros-controllers \
+    ros-noetic-gazebo-ros-control ros-noetic-joint-state-publisher-gui \
+    ros-noetic-teleop-twist-keyboard ros-noetic-slam-toolbox \
+    ros-noetic-xacro && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY ros1_ws /workspace/ros1_ws
+COPY worlds /workspace/worlds
+COPY mujoco_rl /workspace/mujoco_rl
+
+RUN source /opt/ros/noetic/setup.bash && \
+    cd /workspace/ros1_ws && catkin_make
+
+RUN echo "source /opt/ros/noetic/setup.bash" >> /root/.bashrc && \
+    echo "source /workspace/ros1_ws/devel/setup.bash" >> /root/.bashrc
+
+CMD ["bash"]
