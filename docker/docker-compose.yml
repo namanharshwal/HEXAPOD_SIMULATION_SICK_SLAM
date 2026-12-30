@@ -6,34 +6,56 @@
 #   ROS2_2026_DISTRO=kilted docker compose -f docker/docker-compose.yml build ros2_2026
 services:
   melodic:
-    build: { context: .., dockerfile: docker/Dockerfile.ubuntu18_melodic }
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ubuntu18_melodic
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
   noetic:
-    build: { context: .., dockerfile: docker/Dockerfile.ubuntu20_noetic }
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ubuntu20_noetic
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
   humble:
-    build: { context: .., dockerfile: docker/Dockerfile.ubuntu22_humble }
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ubuntu22_humble
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+      - "ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
   jazzy:
-    build: { context: .., dockerfile: docker/Dockerfile.ubuntu24_jazzy }
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ubuntu24_jazzy
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+      - "ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
@@ -41,10 +63,15 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.ubuntu26_ros2
-      args: { ROS_DISTRO: "${ROS2_2026_DISTRO:-lyrical}" }
+      args:
+        ROS_DISTRO: "${ROS2_2026_DISTRO:-lyrical}"
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+      - "ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
@@ -54,16 +81,27 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.ubuntu26_ros2
-      args: { ROS_DISTRO: "${ROS2_2027_DISTRO:-rolling}" }
+      args:
+        ROS_DISTRO: "${ROS2_2027_DISTRO:-rolling}"
     network_mode: host
-    environment: [DISPLAY=${DISPLAY}, QT_X11_NO_MITSHM=1, ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "QT_X11_NO_MITSHM=1"
+      - "ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true
 
   mujoco:
-    build: { context: .., dockerfile: docker/Dockerfile.mujoco_rl }
-    environment: [DISPLAY=${DISPLAY}, WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}, XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp}]
-    volumes: [/tmp/.X11-unix:/tmp/.X11-unix:rw]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.mujoco_rl
+    environment:
+      - "DISPLAY=${DISPLAY}"
+      - "WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}"
+      - "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp}"
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:rw"
     stdin_open: true
     tty: true

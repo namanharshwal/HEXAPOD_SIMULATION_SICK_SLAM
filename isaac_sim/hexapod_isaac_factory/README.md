@@ -40,8 +40,8 @@ bash launch_army_extreme.sh --nav-speed 1.05
 # 6. Offline Procedural 20 m x 16 m Industrial Factory (zero downloads):
 bash launch_factory_live.sh
 ```
-Or from the separate workspace folder `/home/nammy/hexapod_isaac_factory_ws`:
+Or from an optional symlinked workspace folder (`$HOME/hexapod_isaac_factory_ws`):
 ```bash
-bash /home/nammy/hexapod_isaac_factory_ws/launch_dtw_warehouse.sh
-bash /home/nammy/hexapod_isaac_factory_ws/launch_factory_live.sh
+bash "$HOME/hexapod_isaac_factory_ws/launch_dtw_warehouse.sh"
+bash "$HOME/hexapod_isaac_factory_ws/launch_factory_live.sh"
 ```

@@ -1,0 +1,25 @@
+# Isolated Conda/Mamba environment for MuJoCo physics & PPO RL (no ROS required!)
+# Works on Linux x86_64/ARM64, WSL2, and macOS (Intel & Apple Silicon).
+# Usage:
+#   conda env create -f mujoco_rl/environment.yml
+#   conda activate hexapod_mujoco
+#   python mujoco_rl/build_mjcf.py --mass-mode field
+name: hexapod_mujoco
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - ffmpeg
+  - numpy>=1.26
+  - scipy>=1.11
+  - pillow>=10.0
+  - pyyaml>=6.0
+  - pip:
+      - mujoco>=3.2.0
+      - gymnasium>=1.0.0
+      - torch>=2.2.0
+      - stable-baselines3>=2.3.0
+      - tensorboard>=2.16.0
+      - imageio>=2.34.0
+      - imageio-ffmpeg>=0.5.0

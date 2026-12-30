@@ -25,6 +25,7 @@ import numpy as np
 
 PKG_ROOT = Path(__file__).resolve().parent.parent
 ISAAC_SIM_DIR = PKG_ROOT.parent
+REPO_ROOT = ISAAC_SIM_DIR.parent
 DEFAULT_HEXAPOD_USD = ISAAC_SIM_DIR / "assets" / "hexapod_rev3.usd"
 DEFAULT_MAPS_DIR = PKG_ROOT / "maps"
 
@@ -397,9 +398,9 @@ def main():
     ap.add_argument("--maps-dir", default=str(DEFAULT_MAPS_DIR))
     ap.add_argument("--headless", action="store_true")
     ap.add_argument("--nav-speed", type=float, default=0.50)
-    ap.add_argument("--record-mp4", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/videos/07_isaacsim_pointcloud_map_formation.mp4")
-    ap.add_argument("--preview-png", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/videos/preview_v7_pointcloud_map.png")
-    ap.add_argument("--progression-png", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/assets/dtw_pointcloud_map_progression.png")
+    ap.add_argument("--record-mp4", default=str(REPO_ROOT / "videos" / "07_isaacsim_pointcloud_map_formation.mp4"))
+    ap.add_argument("--preview-png", default=str(REPO_ROOT / "videos" / "preview_v7_pointcloud_map.png"))
+    ap.add_argument("--progression-png", default=str(REPO_ROOT / "assets" / "dtw_pointcloud_map_progression.png"))
     args = ap.parse_args()
 
     from isaacsim import SimulationApp

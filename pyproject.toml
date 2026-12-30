@@ -1,0 +1,16 @@
+[project]
+name = "hexapod-simulation-sick-slam"
+version = "1.0.0"
+description = "Educational 18-DOF REV 3.0 Hexapod simulation suite across RViz/RViz2, Gazebo, MuJoCo RL, NVIDIA Isaac Sim, and MATLAB."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = ["ros1_ws/build", "ros1_ws/devel", "ros2_ws/build", "ros2_ws/install", ".venv"]

@@ -23,6 +23,7 @@ import numpy as np
 
 PKG_ROOT = Path(__file__).resolve().parent.parent
 ISAAC_SIM_DIR = PKG_ROOT.parent
+REPO_ROOT = ISAAC_SIM_DIR.parent
 DEFAULT_HEXAPOD_USD = ISAAC_SIM_DIR / "assets" / "hexapod_rev3.usd"
 DEFAULT_MAPS_DIR = PKG_ROOT / "maps"
 
@@ -224,9 +225,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hexapod-usd", default=str(DEFAULT_HEXAPOD_USD))
     ap.add_argument("--maps-dir", default=str(DEFAULT_MAPS_DIR))
-    ap.add_argument("--record-mp4", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/videos/12_isaacsim_army_extreme_terrain.mp4")
-    ap.add_argument("--preview-png", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/videos/preview_v12_army_extreme.png")
-    ap.add_argument("--overlay-png", default="/home/nammy/HEXAPOD_SIMULATION_SICK_SLAM/assets/army_extreme_map_overlay.png")
+    ap.add_argument("--record-mp4", default=str(REPO_ROOT / "videos" / "12_isaacsim_army_extreme_terrain.mp4"))
+    ap.add_argument("--preview-png", default=str(REPO_ROOT / "videos" / "preview_v12_army_extreme.png"))
+    ap.add_argument("--overlay-png", default=str(REPO_ROOT / "assets" / "army_extreme_map_overlay.png"))
     ap.add_argument("--nav-speed", type=float, default=1.05)
     ap.add_argument("--headless", action="store_true")
     args = ap.parse_args()

@@ -147,6 +147,7 @@ Using unified launchers ([`run_army_extreme_autonomy.py`](isaac_sim/hexapod_isaa
 - [Module 1 — Repository Architecture](#module-1--repository-architecture)
 - [Module 2 — Quick-Start Setup (Fresh Ubuntu, Docker, Conda, venv, MATLAB)](#module-2--quick-start-setup-fresh-ubuntu-docker-conda-venv-matlab)
   - [Fresh Ubuntu to Running Sim Guide](#fresh-ubuntu-to-running-sim-guide)
+  - [Cross-Platform (WSL2, macOS, ARM64, Cloud) & `Makefile`](#cross-platform-wsl2-macos-arm64-cloud--makefile)
   - [Option A: One-Command Auto-Setup (Native Ubuntu 18.04–27.x)](#option-a-one-command-auto-setup-native-ubuntu-180427x)
   - [Option B: Docker Containers (Any Ubuntu / Any ROS / Any OS)](#option-b-docker-containers-any-ubuntu--any-ros--any-os)
   - [Option C: Isolated Conda RoboStack ROS 1 Noetic (on Ubuntu 22.04–26.04)](#option-c-isolated-conda-robostack-ros-1-noetic-on-ubuntu-22042604)
@@ -210,8 +211,13 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 ├── assets/                          # Hero URDF logo banner, gallery renders & map alignment graphic
 ├── videos/                          # Recorded MP4 demos (Lab 505 autonomous nav + 3 MuJoCo reels)
 ├── course/                          # 4 hands-on lab worksheets (URDF, SLAM, MuJoCo RL, Isaac)
-├── docs/                            # Fresh-Ubuntu zero-to-hero guide & 18.04–2027 compatibility matrix
+├── docs/ci_workflow_template.yml    # Ready-to-enable GitHub Actions CI (copy to .github/workflows/ci.yml)
+├── tests/test_repo_integrity.py     # Self-test suite (URDF/STL/YAML/PLY/parity/kinematics/no-secrets)
+├── Makefile                         # One-word launcher (make check|test|setup|rviz|gazebo|slam|mujoco|isaac|matlab|docker-*)
+├── pyproject.toml                   # Python tooling metadata (pytest / ruff)
+├── docs/                            # Fresh-Ubuntu guide, 18.04–2027 matrix & cross-platform/cloud guide
 │   ├── FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md
+│   ├── CROSS_PLATFORM_AND_CLOUD_GUIDE.md
 │   └── SIMULATION_COMPATIBILITY_MATRIX.md
 ├── matlab/                          # MATLAB R2021a–R2026b+ & Simscape suite (params, IK, URDF, maps, ROS)
 │   ├── README.md
@@ -288,6 +294,16 @@ HEXAPOD_SIMULATION_SICK_SLAM/
 ### Fresh Ubuntu to Running Sim Guide
 Starting from a brand-new machine or freshly installed OS? Follow the complete step-by-step walkthrough (ISO/USB → BIOS/NVIDIA drivers → apt deps → Docker / Conda / `uv` / Isaac Sim / MATLAB → conflict fixes):
 - **[`docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md`](docs/FRESH_UBUNTU_COMPLETE_SETUP_GUIDE.md)**
+
+### Cross-Platform (WSL2, macOS, ARM64, Cloud) & `Makefile`
+On **Windows 11 WSL2**, **macOS (Intel / M1–M4)**, **ARM64**, or **headless cloud GPUs**, see [`docs/CROSS_PLATFORM_AND_CLOUD_GUIDE.md`](docs/CROSS_PLATFORM_AND_CLOUD_GUIDE.md). Run one-word commands anywhere via [`Makefile`](Makefile):
+```bash
+make check         # audit OS, ROS, Docker, Conda, uv, GPU, Isaac Sim, MATLAB
+make test          # run automated integrity, URDF/STL mesh, map, parity & kinematics tests
+make setup-deps    # install deps, build detected ROS ws, and create isolated MuJoCo venv
+make mujoco        # or: rviz | gazebo | slam | isaac | warehouse | army-extreme | matlab | docker-2027
+```
+Conda MuJoCo RL users can also run `conda env create -f mujoco_rl/environment.yml`.
 
 ### Clone First
 ```bash
